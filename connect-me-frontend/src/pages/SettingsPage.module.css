@@ -1,8 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  height: 100%;
   background: var(--surface);
 }
 
@@ -81,3 +80,9 @@
 .logoutBtn:hover { background: var(--danger-tint); }
 .logoutBtn .menuIcon { background: var(--danger-tint); color: var(--danger); }
 .logoutText { color: var(--danger); }
+
+@media (min-width: 900px) {
+  .header { padding: 28px 40px 16px; }
+  .body { width: 100%; max-width: 620px; padding: 0 28px 24px; }
+  .container > nav { display: none; }
+}

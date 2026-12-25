@@ -1,5 +1,5 @@
 :root {
-  /* 색: 청록 바다색이 '나'와 주요 동작, 산호색은 '새 소식'에만 쓴다 */
+  /* 색: 청록 바다색이 책상과 주요 동작, 산호색은 '새 소식'에만 쓴다. 대화방 색은 utils/tone.js에 있다 */
   --ink: #12282e;
   --ink-2: #4c6269;
   --ink-3: #62767d;
@@ -12,6 +12,9 @@
   --coral: #ff8b66;
   --danger: #b3261e;
   --danger-tint: #fbe9e7;
+  --desk: #0d474d;
+  --desk-raised: #1b5a60;
+  --on-desk: #d6ecea;
   --online: #1fa971;
 
   --radius-control: 14px;
@@ -33,7 +36,7 @@ html, body {
 }
 
 body {
-  background: #d3dfe2;
+  background: var(--desk);
   color: var(--ink);
   font-family: var(--font);
   line-height: 1.45;
@@ -53,18 +56,11 @@ button, input {
 
 #root {
   height: 100%;
-  display: flex;
-  justify-content: center;
 }
 
-.mobileFrame {
+.appFrame {
   width: 100%;
-  max-width: 480px;
   min-height: 100%;
-  background: var(--surface);
-  position: relative;
-  display: flex;
-  flex-direction: column;
 }
 
 @media (prefers-reduced-motion: reduce) {

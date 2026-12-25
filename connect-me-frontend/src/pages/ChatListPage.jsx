@@ -1,10 +1,23 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useMatch } from 'react-router-dom'
 import styles from './ChatListPage.module.css'
 import Avatar from '../components/Avatar'
 import TabBar from '../components/TabBar'
 import { getChatRooms, createDirectRoom } from '../api/chatApi'
 import { searchUsers } from '../api/userApi'
+import { toneFor, toneVars } from '../utils/tone'
+
+function activeTab(pathname) {
+  if (pathname.startsWith('/friends')) return 'friends'
+  if (pathname.startsWith('/settings') || pathname.startsWith('/profile')) return 'more'
+  return 'chats'
+}
+
+function roomPreview(room) {
+  if (room.lastMessage) return room.lastMessage
+  if (room.type === 'GROUP' && room.memberCount) return `멤버 ${room.memberCount}명`
+  return null
+}
 
 function EditIcon() {
   return (
@@ -36,7 +49,8 @@ function EmptyBubbleIcon() {
 }
 
 export default function ChatListPage() {
-  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const openRoomId = useMatch('/chats/:roomId')?.params.roomId
   const [chatRooms, setChatRooms] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -54,7 +68,7 @@ export default function ChatListPage() {
       .then((res) => setChatRooms(res.data ?? []))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
-  }, [])
+  }, [pathname])
 
   useEffect(() => {
     if (!userQuery.trim()) { setUserResults([]); return }
@@ -171,29 +185,39 @@ export default function ChatListPage() {
           </div>
         )}
 
-        {!loading && !error && filtered.map((room) => (
-          <Link key={room.id} to={`/chats/${room.id}`} className={styles.chatItem}>
-            <div className={styles.profileWrap}>
-              <Avatar name={room.name} src={room.profileImage} size={52} />
-              {room.isOnline && <span className={styles.onlineDot} />}
-            </div>
+        {!loading && !error && filtered.map((room) => {
+          const isOpen = String(room.id) === openRoomId
+          const preview = roomPreview(room)
+          return (
+            <Link
+              key={room.id}
+              to={`/chats/${room.id}`}
+              className={`${styles.chatItem} ${isOpen ? styles.chatItemOpen : ''}`}
+              style={toneVars(toneFor(room.id))}
+              aria-current={isOpen ? 'page' : undefined}
+            >
+              <div className={styles.profileWrap}>
+                <Avatar name={room.name} src={room.profileImage} size={36} />
+                {room.isOnline && <span className={styles.onlineDot} />}
+              </div>
 
-            <div className={styles.chatInfo}>
-              <p className={styles.chatName}>{room.name}</p>
-              {room.lastMessage && <p className={styles.lastMessage}>{room.lastMessage}</p>}
-            </div>
+              <div className={styles.chatInfo}>
+                <p className={styles.chatName}>{room.name}</p>
+                {preview && <p className={styles.lastMessage}>{preview}</p>}
+              </div>
 
-            <div className={styles.chatMeta}>
-              <span className={styles.timeText}>{room.lastMessageTime}</span>
-              {room.unreadCount > 0 && (
-                <span className={styles.badge}>{room.unreadCount}</span>
-              )}
-            </div>
-          </Link>
-        ))}
+              <div className={styles.chatMeta}>
+                <span className={styles.timeText}>{room.lastMessageTime}</span>
+                {room.unreadCount > 0 && (
+                  <span className={styles.badge}>{room.unreadCount}</span>
+                )}
+              </div>
+            </Link>
+          )
+        })}
       </div>
 
-      <TabBar active="chats" />
+      <TabBar active={activeTab(pathname)} />
     </div>
   )
 }

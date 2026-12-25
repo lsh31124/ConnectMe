@@ -1,8 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  height: 100%;
   background: var(--surface);
 }
 
@@ -155,4 +154,18 @@
   border-radius: 12px;
   color: var(--danger);
   font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .backBtn { display: none; }
+  .header { padding: 28px 40px 16px; }
+  .tabs { max-width: 360px; margin-left: 40px; }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    padding: 4px 28px 24px;
+  }
+  .emptyMsg, .loadingMsg { grid-column: 1 / -1; padding: 48px 12px; text-align: left; }
+  .errorMsg { margin-left: 40px; margin-right: 40px; }
+  .container > nav { display: none; }
 }

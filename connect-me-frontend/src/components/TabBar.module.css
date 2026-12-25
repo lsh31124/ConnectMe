@@ -1,8 +1,7 @@
 .tabBar {
   display: flex;
   flex-shrink: 0;
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+  background: var(--desk);
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
 }
 
@@ -13,7 +12,7 @@
   align-items: center;
   gap: 3px;
   border-radius: var(--radius-control);
-  color: var(--ink-3);
+  color: #b4d0d0;
   font-size: 11px;
   font-weight: 600;
   text-decoration: none;
@@ -27,14 +26,14 @@
 }
 
 .tabItem:hover {
-  color: var(--ink);
+  color: #fff;
 }
 
 .tabItemActive,
 .tabItemActive:hover {
-  color: var(--sea);
+  color: #fff;
 }
 
 .tabItemActive .iconWrap {
-  background: var(--sea-tint);
+  background: var(--desk-raised);
 }

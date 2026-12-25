@@ -138,4 +138,9 @@ describe('ChatRoomPage', () => {
     expect(screen.getAllByText(/10:30/)).toHaveLength(1)
     expect(screen.getAllByText(/10:31/)).toHaveLength(2)
   })
+
+  it('입력창 옆에 받는 방 이름을 표시한다', async () => {
+    render(<MemoryRouter><ChatRoomPage /></MemoryRouter>)
+    expect(await screen.findByText('받는 방: 테스트 채팅방')).toBeInTheDocument()
+  })
 })

@@ -1,8 +1,8 @@
 .container {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100%;
+  overflow-y: auto;
   background: var(--surface);
 }
 
@@ -181,4 +181,13 @@
   color: var(--ink-2);
   font-size: 15px;
   text-align: center;
+}
+
+@media (min-width: 900px) {
+  .backBtn { display: none; }
+  .header { padding: 28px 40px 0; }
+  .headerTitle { font-size: 28px; font-weight: 800; }
+  .avatarSection { align-items: flex-start; padding: 28px 40px 8px; text-align: left; }
+  .viewSection, .editSection { max-width: 520px; padding: 24px 40px; }
+  .viewEditBtn { width: auto; padding: 0 32px; }
 }

@@ -1,20 +1,21 @@
+/* 색인: 대화방 하나가 서류철 탭 하나. 화면 오른쪽 종이에 꽂힌 모양이다. */
 .container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  background: var(--surface);
+  height: 100%;
+  color: var(--on-desk);
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 14px 10px 20px;
+  padding: 18px 14px 8px 20px;
 }
 
 .headerTitle {
-  font-size: 28px;
+  color: #fff;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -29,71 +30,73 @@
   background: none;
   border: none;
   border-radius: 38%;
-  color: var(--sea);
+  color: var(--on-desk);
   cursor: pointer;
   transition: background 0.15s;
 }
 
-.iconBtn:hover { background: var(--sea-tint); }
+.iconBtn:hover { background: var(--desk-raised); }
+.container :focus-visible { outline-color: #fff; }
 
-/* 검색 */
-.searchWrap { padding: 4px 20px 12px; }
+.searchWrap { padding: 4px 16px 14px 20px; }
 
 .searchInner {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 0 14px;
-  background: var(--mist);
+  background: var(--desk-raised);
   border: 1.5px solid transparent;
   border-radius: var(--radius-control);
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.15s;
 }
 
-.searchInner:focus-within {
-  background: var(--surface);
-  border-color: var(--sea);
-}
+.searchInner:focus-within { border-color: var(--on-desk); }
 
 .searchIcon {
   display: flex;
   flex-shrink: 0;
-  color: var(--ink-3);
 }
 
 .searchInput {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  height: 42px;
   background: transparent;
   border: none;
+  color: #fff;
   font-size: 16px;
   outline: none;
 }
 
-.searchInput::placeholder { color: var(--ink-3); }
+.searchInput::placeholder { color: #b4d0d0; }
 
-/* 목록 */
 .listWrap {
   flex: 1;
   min-height: 0;
+  padding: 2px 0 16px 20px;
   overflow-y: auto;
-  padding: 0 8px 12px;
+  scrollbar-width: none;
 }
 
 .chatItem {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 11px 12px;
-  border-radius: 18px;
-  color: inherit;
+  gap: 12px;
+  min-height: 60px;
+  margin-bottom: 4px;
+  padding: 8px 16px 8px 12px;
+  background: var(--tone-tint);
+  border-radius: 16px 0 0 16px;
+  color: var(--tone-ink);
   text-decoration: none;
-  transition: background 0.12s;
+  transition: margin 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.chatItem:hover { background: var(--mist); }
-.chatItem:focus-visible { outline-offset: -2px; }
+.chatItem:focus-visible {
+  outline-color: var(--tone-ink);
+  outline-offset: -4px;
+}
 
 .profileWrap {
   position: relative;
@@ -101,14 +104,19 @@
   flex-shrink: 0;
 }
 
+.profileWrap > span:first-child {
+  background: rgb(255 255 255 / 0.62);
+  color: inherit;
+}
+
 .onlineDot {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
-  width: 15px;
-  height: 15px;
+  right: -3px;
+  bottom: -3px;
+  width: 13px;
+  height: 13px;
   background: var(--online);
-  border: 3px solid var(--surface);
+  border: 2.5px solid var(--tone-tint);
   border-radius: 50%;
 }
 
@@ -125,43 +133,40 @@
 }
 
 .chatName {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
+  line-height: 1.35;
 }
 
 .lastMessage {
-  margin-top: 1px;
-  color: var(--ink-2);
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .chatMeta {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  align-self: flex-start;
   flex-shrink: 0;
-  gap: 5px;
-  padding-top: 4px;
+  gap: 3px;
 }
 
 .timeText {
-  color: var(--ink-3);
   font-size: 12px;
   white-space: nowrap;
 }
 
-/* 말풍선 꼬리 모양을 그대로 쓴 안 읽음 표시 */
 .badge {
-  min-width: 22px;
-  padding: 0 7px;
-  background: var(--coral);
-  border-radius: 11px 11px 3px 11px;
+  min-width: 20px;
+  padding: 0 6px;
+  background: var(--tone-ink);
+  border-radius: 10px 10px 3px 10px;
+  color: #fff;
   font-size: 12px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 22px;
+  line-height: 20px;
   text-align: center;
 }
 
@@ -172,14 +177,13 @@
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 88px 24px;
+  padding: 72px 24px 72px 4px;
 }
 
-.emptyIcon { color: #a9bcc1; }
+.emptyIcon { opacity: 0.6; }
 
 .emptyText,
 .loadingText {
-  color: var(--ink-2);
   font-size: 15px;
   text-align: center;
 }
@@ -187,8 +191,8 @@
 .spinner {
   width: 30px;
   height: 30px;
-  border: 3px solid var(--line);
-  border-top-color: var(--sea);
+  border: 3px solid var(--desk-raised);
+  border-top-color: var(--on-desk);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -198,8 +202,8 @@
 }
 
 .errorText {
-  padding: 40px 24px;
-  color: var(--danger);
+  padding: 40px 24px 40px 4px;
+  color: #ffc2ad;
   font-size: 15px;
   text-align: center;
 }
@@ -225,6 +229,7 @@
   padding-top: 18px;
   background: var(--surface);
   border-radius: 28px 28px 0 0;
+  color: var(--ink);
   animation: rise 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -321,4 +326,21 @@
   color: var(--ink-2);
   font-size: 14px;
   text-overflow: ellipsis;
+}
+
+@media (min-width: 900px) {
+  /* 열리지 않은 탭은 종이에서 살짝 떨어져 있고, 열린 탭만 종이와 붙는다 */
+  .chatItem { margin-right: 12px; border-radius: 16px 6px 6px 16px; }
+  .chatItem:hover { margin-right: 6px; }
+
+  .chatItemOpen,
+  .chatItemOpen:hover {
+    margin-right: 0;
+    margin-left: -10px;
+    padding-left: 22px;
+    border-radius: 16px 0 0 16px;
+  }
+
+  .modalOverlay { align-items: center; }
+  .modal { height: min(560px, 70vh); border-radius: 24px; }
 }

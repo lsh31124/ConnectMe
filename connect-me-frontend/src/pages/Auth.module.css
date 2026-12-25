@@ -143,3 +143,24 @@
 }
 
 .footerLink { color: inherit; }
+
+@media (min-width: 900px) {
+  .container {
+    flex-direction: row;
+    padding: 14px 14px 14px 0;
+    background: var(--desk);
+  }
+
+  .content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px clamp(48px, 7vw, 112px);
+    background: var(--surface);
+    border-left: 10px solid var(--on-desk);
+    border-radius: 0 18px 18px 0;
+  }
+
+  .content > * { width: 100%; max-width: 400px; }
+}

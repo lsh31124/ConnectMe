@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { Fragment, useState, useEffect, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Client } from '@stomp/stompjs'
 import styles from './ChatRoomPage.module.css'
@@ -6,6 +6,7 @@ import Avatar from '../components/Avatar'
 import useAuthStore from '../store/useAuthStore'
 import { getChatRoomDetail } from '../api/chatApi'
 import { getMessages } from '../api/messageApi'
+import { buildTimeline, formatTime } from '../utils/chatTimeline'
 
 function BackIcon() {
   return (
@@ -75,15 +76,6 @@ function EmojiIcon() {
       <line x1="15" y1="9" x2="15.01" y2="9" strokeWidth="2.5" />
     </svg>
   )
-}
-
-function formatTime(isoString) {
-  if (!isoString) return ''
-  return new Date(isoString).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' })
-}
-
-function isSameMinute(a, b) {
-  return formatTime(a.createdAt) === formatTime(b.createdAt)
 }
 
 export default function ChatRoomPage() {
@@ -192,47 +184,39 @@ export default function ChatRoomPage() {
       <div className={styles.messageList}>
         {loading && <p className={styles.loadingText}>로딩 중...</p>}
 
-        {messages.length > 0 && (
-          <div className={styles.dateDivider}>
-            <span className={styles.dateDividerChip}>TODAY</span>
-          </div>
-        )}
+        <div className={styles.timeline}>
+          {buildTimeline(messages).map(({ message, day, gap, joinsPrev, joinsNext, showTime }, idx) => {
+            const isMine = message.senderId === myUserId
+            const rowClass = [
+              styles.msgRow,
+              isMine && styles.msgRowMine,
+              joinsPrev && styles.joinsPrev,
+              joinsNext && styles.joinsNext,
+            ].filter(Boolean).join(' ')
 
-        {messages.map((msg, idx) => {
-          const isMine = msg.senderId === myUserId
-          const prev = messages[idx - 1]
-          const next = messages[idx + 1]
-          const joinsPrev = prev?.senderId === msg.senderId
-          const joinsNext = next?.senderId === msg.senderId
-          const showTime = !joinsNext || !isSameMinute(msg, next)
-
-          const rowClass = [
-            styles.msgRow,
-            isMine && styles.msgRowMine,
-            joinsPrev && styles.joinsPrev,
-            joinsNext && styles.joinsNext,
-          ].filter(Boolean).join(' ')
-
-          return (
-            <div key={msg.id ?? idx} className={rowClass}>
-              {!isMine && (
-                <div className={styles.avatarSlot}>
-                  {!joinsNext && <Avatar name={roomDetail?.name} src={roomDetail?.profileImage} size={32} />}
+            return (
+              <Fragment key={message.id ?? idx}>
+                {day && <p className={styles.day}>{day}</p>}
+                {gap && <p className={styles.gap}>{gap}</p>}
+                <div className={rowClass}>
+                  <div
+                    className={`${styles.bubble} ${isMine ? styles.bubbleMine : styles.bubbleOther} ${message.deleted ? styles.bubbleDeleted : ''}`}
+                  >
+                    {message.deleted ? '삭제된 메시지입니다.' : (message.content ?? '')}
+                  </div>
+                  {showTime && <p className={styles.timeText}>{formatTime(message.createdAt)}</p>}
                 </div>
-              )}
-              <div
-                className={`${styles.bubble} ${isMine ? styles.bubbleMine : styles.bubbleOther} ${msg.deleted ? styles.bubbleDeleted : ''}`}
-              >
-                {msg.deleted ? '삭제된 메시지입니다.' : (msg.content ?? '')}
-              </div>
-              {showTime && <p className={styles.timeText}>{formatTime(msg.createdAt)}</p>}
-            </div>
-          )
-        })}
+              </Fragment>
+            )
+          })}
+        </div>
 
         <div ref={bottomRef} />
       </div>
 
+      {roomDetail?.name && (
+        <p className={styles.recipient}>{`받는 방: ${roomDetail.name}`}</p>
+      )}
       <div className={styles.inputBar}>
         <button className={styles.iconBtn} aria-label="첨부">
           <PlusIcon />
