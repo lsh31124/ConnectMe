@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './ProfilePage.module.css'
+import Avatar from '../components/Avatar'
 import { getMyProfile, updateMyProfile } from '../api/userApi'
 
 function BackIcon() {
@@ -93,17 +94,15 @@ export default function ProfilePage() {
     }
   }
 
-  const initials = profile?.name?.charAt(0)?.toUpperCase() ?? '?'
-
   return (
     <div className={styles.container}>
-      <div className={styles.card}>
+      <div>
 
         <div className={styles.header}>
           <button className={styles.backBtn} onClick={() => navigate(-1)} aria-label="뒤로">
             <BackIcon />
           </button>
-          <span className={styles.headerTitle}>내 프로필</span>
+          <h1 className={styles.headerTitle}>내 프로필</h1>
         </div>
 
         {loading ? (
@@ -112,12 +111,7 @@ export default function ProfilePage() {
           <>
             <div className={styles.avatarSection}>
               <div className={styles.avatarWrap}>
-                <div className={styles.avatar}>
-                  {profile?.profileImage
-                    ? <img src={profile.profileImage} alt="프로필" className={styles.avatarImg} />
-                    : initials
-                  }
-                </div>
+                <Avatar name={profile?.name} src={profile?.profileImage} size={104} />
                 <div className={styles.avatarEditBtn}>
                   <CameraIcon />
                 </div>
@@ -132,10 +126,11 @@ export default function ProfilePage() {
 
             {editing ? (
               <div className={styles.editSection}>
-                <p className={styles.fieldLabel}>이름</p>
+                <label className={styles.fieldLabel} htmlFor="name">이름</label>
                 <div className={styles.inputWrap}>
                   <span className={styles.inputIcon}><PersonIcon /></span>
                   <input
+                    id="name"
                     type="text"
                     className={styles.input}
                     placeholder="이름을 입력하세요"
@@ -144,10 +139,11 @@ export default function ProfilePage() {
                   />
                 </div>
 
-                <p className={styles.fieldLabel}>상태메시지</p>
+                <label className={styles.fieldLabel} htmlFor="statusMessage">상태메시지</label>
                 <div className={styles.inputWrap}>
                   <span className={styles.inputIcon}><MessageIcon /></span>
                   <input
+                    id="statusMessage"
                     type="text"
                     className={styles.input}
                     placeholder="상태메시지를 입력하세요"

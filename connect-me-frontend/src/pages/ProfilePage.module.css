@@ -1,134 +1,107 @@
 .container {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  background: #fff;
-}
-
-.card {
-  background: #fff;
-  width: 100%;
-  flex: 1;
-  overflow: hidden;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--surface);
 }
 
 .header {
   display: flex;
   align-items: center;
-  padding: 18px 20px;
-  border-bottom: 1px solid #F3F4F6;
-  position: relative;
+  gap: 4px;
+  padding: 14px 12px 8px;
 }
 
 .backBtn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #374151;
   display: flex;
   align-items: center;
-  padding: 4px;
-  border-radius: 8px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
   transition: background 0.15s;
 }
 
-.backBtn:hover { background: #F3F4F6; }
+.backBtn:hover { background: var(--mist); }
 
 .headerTitle {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
-  color: #111827;
+  letter-spacing: -0.02em;
 }
 
 .avatarSection {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 32px 28px 24px;
-  border-bottom: 1px solid #F3F4F6;
+  padding: 24px 28px 8px;
+  text-align: center;
 }
 
 .avatarWrap {
   position: relative;
-  margin-bottom: 16px;
-}
-
-.avatar {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: linear-gradient(145deg, #6A6EF4 0%, #4F46E5 100%);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  font-weight: 700;
-  color: #fff;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.25);
-  overflow: hidden;
-}
-
-.avatarImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  margin-bottom: 16px;
 }
 
 .avatarEditBtn {
   position: absolute;
-  bottom: 2px;
-  right: 2px;
-  width: 26px;
-  height: 26px;
-  background: #4F46E5;
-  border: 2px solid #fff;
-  border-radius: 50%;
+  right: -4px;
+  bottom: -4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  background: var(--navy);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
   color: #fff;
 }
 
 .profileName {
-  font-size: 20px;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 4px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
 }
 
 .profileEmail {
-  font-size: 13.5px;
-  color: #9CA3AF;
-  margin-bottom: 8px;
+  color: var(--ink-2);
+  font-size: 15px;
 }
 
-.profileStatus {
-  font-size: 14px;
-  color: #6B7280;
-  font-style: italic;
+/* 상태메시지는 내가 건네는 말이므로 말풍선으로 보여준다 */
+.profileStatus,
+.profileStatusEmpty {
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 10px 18px;
+  border-radius: var(--radius-bubble);
+  font-size: 15px;
+  overflow-wrap: anywhere;
 }
+
+.profileStatus { background: var(--mist); color: var(--navy-raised); }
 
 .profileStatusEmpty {
-  font-size: 13px;
-  color: #C4CAD4;
-  font-style: italic;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  color: var(--ink-2);
 }
 
-.editSection {
-  padding: 24px 28px;
-}
+.viewSection,
+.editSection { padding: 24px 28px 32px; }
 
 .fieldLabel {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: #374151;
-  margin-bottom: 8px;
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .inputWrap {
@@ -138,114 +111,83 @@
 
 .inputIcon {
   position: absolute;
-  left: 14px;
+  left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #9CA3AF;
   display: flex;
-  align-items: center;
+  color: var(--ink-2);
+  pointer-events: none;
 }
 
 .input {
   width: 100%;
   height: 52px;
-  border: 1.5px solid #E5E7EB;
-  border-radius: 12px;
-  padding: 0 16px 0 44px;
-  font-size: 15px;
-  color: #374151;
+  padding: 0 16px 0 46px;
+  background: var(--mist);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: 16px;
   outline: none;
-  background: #FAFAFA;
-  transition: border-color 0.15s;
-  font-family: inherit;
-  box-sizing: border-box;
+  transition: border-color 0.15s, background 0.15s;
 }
 
-.input::placeholder { color: #C4CAD4; }
+.input::placeholder { color: var(--ink-2); }
 
 .input:focus {
-  border-color: #4F46E5;
-  background: #fff;
+  background: var(--surface);
+  border-color: var(--navy);
 }
 
-.errorText {
-  font-size: 13px;
-  color: #EF4444;
-  margin-bottom: 12px;
-  text-align: center;
-}
-
+.errorText,
 .successText {
-  font-size: 13px;
-  color: #10B981;
   margin-bottom: 12px;
+  font-size: 14px;
   text-align: center;
 }
+
+.errorText { color: var(--danger); }
+.successText { color: var(--success); }
 
 .btnRow {
   display: flex;
   gap: 10px;
+  margin-top: 8px;
 }
 
-.btnPrimary {
-  flex: 1;
-  height: 52px;
-  background: #4F46E5;
-  color: #fff;
-  border: none;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
-  font-family: inherit;
-}
-
-.btnPrimary:hover { background: #4338CA; }
-.btnPrimary:active { transform: scale(0.99); }
-.btnPrimary:disabled { background: #A5B4FC; cursor: not-allowed; }
-
-.btnSecondary {
-  flex: 1;
-  height: 52px;
-  background: #F3F4F6;
-  color: #374151;
-  border: none;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s;
-  font-family: inherit;
-}
-
-.btnSecondary:hover { background: #E5E7EB; }
-
-.viewSection {
-  padding: 24px 28px;
-}
-
+.btnPrimary,
+.btnSecondary,
 .viewEditBtn {
-  width: 100%;
   height: 52px;
-  background: none;
-  border: 1.5px solid #4F46E5;
-  color: #4F46E5;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.15s;
-  font-family: inherit;
 }
 
-.viewEditBtn:hover {
-  background: #EEF2FF;
-}
+.btnPrimary { flex: 2; background: var(--navy); color: #fff; }
+.btnPrimary:hover { background: var(--navy-raised); }
+.btnPrimary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btnSecondary { flex: 1; background: var(--mist); color: var(--ink-2); }
+.btnSecondary:hover { background: var(--line); }
+
+.viewEditBtn { width: 100%; background: var(--mist); color: var(--navy); }
+.viewEditBtn:hover { background: var(--mist); }
 
 .loadingText {
+  padding: 72px 0;
+  color: var(--ink-2);
+  font-size: 15px;
   text-align: center;
-  color: #9CA3AF;
-  font-size: 14px;
-  padding: 40px 0;
+}
+
+@media (min-width: 900px) {
+  .backBtn { display: none; }
+  .header { padding: 28px 40px 0; }
+  .headerTitle { font-size: 28px; font-weight: 800; }
+  .avatarSection { align-items: flex-start; padding: 28px 40px 8px; text-align: left; }
+  .viewSection, .editSection { max-width: 520px; padding: 24px 40px; }
+  .viewEditBtn { width: auto; padding: 0 32px; }
 }

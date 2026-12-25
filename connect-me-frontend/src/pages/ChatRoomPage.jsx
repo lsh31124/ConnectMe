@@ -1,45 +1,20 @@
-import { useState, useEffect, useRef } from 'react'
+import { Fragment, useState, useEffect, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Client } from '@stomp/stompjs'
 import styles from './ChatRoomPage.module.css'
+import Avatar from '../components/Avatar'
+import { PinIcon, PlusIcon } from '../components/icons'
 import useAuthStore from '../store/useAuthStore'
 import { getChatRoomDetail } from '../api/chatApi'
+import { getFriends } from '../api/friendApi'
 import { getMessages } from '../api/messageApi'
+import { buildTimeline, formatTime } from '../utils/chatTimeline'
 
 function BackIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M19 12H5M12 5l-7 7 7 7" />
-    </svg>
-  )
-}
-
-function VideoIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <polygon points="23 7 16 12 23 17 23 7" />
-      <rect x="1" y="5" width="15" height="14" rx="2" />
-    </svg>
-  )
-}
-
-function PhoneIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-    </svg>
-  )
-}
-
-function MoreIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <circle cx="12" cy="5" r="1.5" />
-      <circle cx="12" cy="12" r="1.5" />
-      <circle cx="12" cy="19" r="1.5" />
     </svg>
   )
 }
@@ -54,38 +29,6 @@ function SendIcon() {
   )
 }
 
-function PlusIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="12" y1="5" x2="12" y2="19" />
-      <line x1="5" y1="12" x2="19" y2="12" />
-    </svg>
-  )
-}
-
-function EmojiIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M8 13s1.5 2 4 2 4-2 4-2" />
-      <line x1="9" y1="9" x2="9.01" y2="9" strokeWidth="2.5" />
-      <line x1="15" y1="9" x2="15.01" y2="9" strokeWidth="2.5" />
-    </svg>
-  )
-}
-
-function getInitial(name) {
-  if (!name) return '?'
-  return name.charAt(0).toUpperCase()
-}
-
-function formatTime(isoString) {
-  if (!isoString) return ''
-  return new Date(isoString).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
-}
-
 export default function ChatRoomPage() {
   const { roomId } = useParams()
   const navigate = useNavigate()
@@ -93,6 +36,7 @@ export default function ChatRoomPage() {
 
   const [roomDetail, setRoomDetail] = useState(null)
   const [messages, setMessages] = useState([])
+  const [friends, setFriends] = useState([])
   const [inputText, setInputText] = useState('')
   const [loading, setLoading] = useState(true)
   const [connected, setConnected] = useState(false)
@@ -117,6 +61,14 @@ export default function ChatRoomPage() {
     }).catch(() => {}).finally(() => setLoading(false))
   }, [roomId])
 
+  const isGroup = roomDetail?.type === 'GROUP'
+
+  // 메시지에는 보낸 사람의 번호만 있어서, 그룹에서는 친구 목록으로 이름을 찾는다
+  useEffect(() => {
+    if (!isGroup) return
+    getFriends().then((res) => setFriends(res.data ?? [])).catch(() => {})
+  }, [isGroup])
+
   useEffect(() => {
     if (!accessToken) return
     const client = new Client({
@@ -134,6 +86,8 @@ export default function ChatRoomPage() {
         })
       },
       onDisconnect: () => setConnected(false),
+      // 네트워크가 갑자기 끊기면 onDisconnect 없이 이 콜백만 불린다
+      onWebSocketClose: () => setConnected(false),
       reconnectDelay: 5000,
     })
     clientRef.current = client
@@ -161,93 +115,104 @@ export default function ChatRoomPage() {
     }
   }
 
+  const senderName = (userId) => (
+    isGroup ? friends.find((f) => f.userId === userId)?.name ?? '멤버' : roomDetail?.name
+  )
+  const pinned = roomDetail?.pinnedMessageId
+    && messages.find((m) => m.id === roomDetail.pinnedMessageId && !m.deleted)
+  const knownMembers = friends
+    .filter((f) => roomDetail?.members?.some((m) => m.userId === f.userId))
+    .slice(0, 3)
+    .map((f) => f.name)
+  const roomSummary = isGroup ? `멤버 ${roomDetail.members?.length ?? 0}명` : '1:1 대화'
+
   return (
     <div className={styles.container}>
       <header className={styles.header}>
         <button className={styles.backBtn} onClick={() => navigate('/chats')} aria-label="뒤로">
           <BackIcon />
         </button>
-
-        <div className={styles.headerInfo}>
-          <div className={styles.avatar}>
-            {getInitial(roomDetail?.name)}
-          </div>
-          <div className={styles.headerTextWrap}>
-            <p className={styles.headerName}>{roomDetail?.name ?? '...'}</p>
-            <p className={styles.headerStatus}>{connected ? 'Online' : '연결 중...'}</p>
-          </div>
+        <div className={styles.headerTextWrap}>
+          <h2 className={styles.headerName}>{roomDetail?.name ?? '...'}</h2>
+          <p className={styles.headerStatus}>{connected ? roomSummary : '연결 중...'}</p>
         </div>
-
-        <div className={styles.headerActions}>
-          <button className={styles.iconBtn} aria-label="영상통화">
-            <VideoIcon />
-          </button>
-          <button className={styles.iconBtn} aria-label="음성통화">
-            <PhoneIcon />
-          </button>
-          <button className={styles.iconBtn} aria-label="더보기">
-            <MoreIcon />
-          </button>
-        </div>
+        {isGroup ? (
+          <div className={styles.memberStack} aria-hidden="true">
+            {knownMembers.map((name, i) => <Avatar key={i} name={name} size={38} />)}
+          </div>
+        ) : (
+          <Avatar name={roomDetail?.name} src={roomDetail?.profileImage} size={40} />
+        )}
       </header>
+
+      {pinned && (
+        <div className={styles.pinned}>
+          <PinIcon size={18} />
+          <strong className={styles.pinnedLabel}>고정된 메시지</strong>
+          <p className={styles.pinnedText}>{pinned.content}</p>
+        </div>
+      )}
 
       <div className={styles.messageList}>
         {loading && <p className={styles.loadingText}>로딩 중...</p>}
 
-        {messages.length > 0 && (
-          <div className={styles.dateDivider}>
-            <span className={styles.dateDividerChip}>TODAY</span>
-          </div>
-        )}
+        <div className={styles.timeline}>
+          {buildTimeline(messages).map(({ message, day, joinsPrev, joinsNext, showTime }, idx) => {
+            const isMine = message.senderId === myUserId
+            const name = senderName(message.senderId)
+            const rowClass = [
+              styles.msgRow,
+              isMine && styles.msgRowMine,
+              joinsPrev && styles.joinsPrev,
+              joinsNext && styles.joinsNext,
+            ].filter(Boolean).join(' ')
 
-        {messages.map((msg, idx) => {
-          const isMine = msg.senderId === myUserId
-          return (
-            <div
-              key={msg.id ?? idx}
-              className={`${styles.msgRow} ${isMine ? styles.msgRowMine : ''}`}
-            >
-              {!isMine && (
-                <div className={styles.avatarSmall}>
-                  {getInitial(roomDetail?.name)}
+            return (
+              <Fragment key={message.id ?? idx}>
+                {day && <p className={styles.day}>{day}</p>}
+                <div className={rowClass}>
+                  {!isMine && (
+                    <div className={styles.avatarSlot}>
+                      {!joinsPrev && <Avatar name={name} src={isGroup ? null : roomDetail?.profileImage} size={38} />}
+                    </div>
+                  )}
+                  <div className={styles.msgBody}>
+                    {isGroup && !isMine && !joinsPrev && <p className={styles.sender}>{name}</p>}
+                    <div className={styles.bubbleLine}>
+                      <div
+                        className={`${styles.bubble} ${isMine ? styles.bubbleMine : styles.bubbleOther} ${message.deleted ? styles.bubbleDeleted : ''}`}
+                      >
+                        {message.deleted ? '삭제된 메시지입니다.' : (message.content ?? '')}
+                      </div>
+                      {showTime && <p className={styles.timeText}>{formatTime(message.createdAt)}</p>}
+                    </div>
+                  </div>
                 </div>
-              )}
-              <div className={`${styles.msgContent} ${isMine ? styles.msgContentMine : ''}`}>
-                <div
-                  className={`${styles.bubble} ${isMine ? styles.bubbleMine : styles.bubbleOther} ${msg.deleted ? styles.bubbleDeleted : ''}`}
-                >
-                  {msg.deleted ? '삭제된 메시지입니다.' : (msg.content ?? '')}
-                </div>
-                <p
-                  className={styles.timeText}
-                  style={{ textAlign: isMine ? 'right' : 'left' }}
-                >
-                  {formatTime(msg.createdAt)}
-                </p>
-              </div>
-            </div>
-          )
-        })}
+              </Fragment>
+            )
+          })}
+        </div>
 
         <div ref={bottomRef} />
       </div>
 
       <div className={styles.inputBar}>
-        <button className={styles.iconBtn} aria-label="첨부">
+        <button className={styles.iconBtn} aria-label="파일 첨부 (준비 중)" title="파일 첨부는 준비 중이에요" disabled>
           <PlusIcon />
         </button>
         <input
           className={styles.inputField}
           type="text"
-          placeholder="Type a message..."
+          placeholder="메시지 쓰기"
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <button className={styles.iconBtn} aria-label="이모지">
-          <EmojiIcon />
-        </button>
-        <button className={styles.sendBtn} onClick={handleSend} aria-label="전송">
+        <button
+          className={`${styles.sendBtn} ${inputText.trim() ? styles.sendBtnReady : ''}`}
+          onClick={handleSend}
+          aria-label="전송"
+        >
           <SendIcon />
         </button>
       </div>

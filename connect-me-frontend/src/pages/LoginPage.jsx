@@ -1,18 +1,8 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import styles from './LoginPage.module.css'
+import styles from './Auth.module.css'
+import BrandHero from '../components/BrandHero'
 import useAuthStore from '../store/useAuthStore'
-
-function ChatIcon() {
-  return (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M8 10H16M8 14H13M7 4H17C18.1046 4 19 4.8954 19 6V14C19 15.1046 18.1046 16 17 16H13L9 20V16H7C5.8954 16 5 15.1046 5 14V6C5 4.8954 5.8954 4 7 4Z"
-        stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
 
 function MailIcon() {
   return (
@@ -82,81 +72,69 @@ export default function LoginPage() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.card}>
+      <BrandHero subtitle="함께 일하는 사람들과 나누는 대화" />
 
-        <div className={styles.hero} />
-
-        <div className={styles.content}>
-
-          <div className={styles.iconWrap}>
-            <div className={styles.appIcon}><ChatIcon /></div>
+      <div className={styles.content}>
+        <form onSubmit={handleSubmit} noValidate>
+          <label className={styles.fieldLabel} htmlFor="email">이메일</label>
+          <div className={styles.inputWrap}>
+            <span className={styles.inputIcon}><MailIcon /></span>
+            <input
+              id="email"
+              type="email"
+              className={styles.input}
+              placeholder="이메일을 입력하세요"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+            />
           </div>
 
-          <h1 className={styles.title}>Connect Me</h1>
-          <p className={styles.subtitle}>The world's most secure messaging app</p>
-
-          <form onSubmit={handleSubmit} noValidate>
-            <p className={styles.fieldLabel}>Email</p>
-            <div className={styles.inputWrap}>
-              <span className={styles.inputIcon}><MailIcon /></span>
-              <input
-                type="email"
-                className={styles.input}
-                placeholder="이메일을 입력하세요"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-              />
-            </div>
-
-            <p className={styles.fieldLabel}>Password</p>
-            <div className={styles.inputWrap}>
-              <span className={styles.inputIcon}><LockIcon /></span>
-              <input
-                type="password"
-                className={styles.input}
-                placeholder="비밀번호를 입력하세요"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
-              />
-            </div>
-
-            {error && <p className={styles.errorText}>{error}</p>}
-
-            <button type="submit" className={styles.btnPrimary} disabled={loading}>
-              {loading ? 'Loading...' : 'Continue'}
-            </button>
-          </form>
-
-          <div className={styles.divider}>
-            <span className={styles.dividerLine} />
-            <span className={styles.dividerText}>OR CONNECT WITH</span>
-            <span className={styles.dividerLine} />
+          <label className={styles.fieldLabel} htmlFor="password">비밀번호</label>
+          <div className={styles.inputWrap}>
+            <span className={styles.inputIcon}><LockIcon /></span>
+            <input
+              id="password"
+              type="password"
+              className={styles.input}
+              placeholder="비밀번호를 입력하세요"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+            />
           </div>
 
-          <div className={styles.socialButtons}>
-            <button type="button" className={styles.btnSocial}>
-              <GoogleIcon /> Google
-            </button>
-            <button type="button" className={styles.btnSocial}>
-              <AppleIcon /> Apple
-            </button>
-          </div>
+          {error && <p className={styles.errorText} role="alert">{error}</p>}
 
-          <p className={styles.signupText}>
-            New to Connect Me?{' '}
-            <Link to="/register" className={styles.link}>Create an account</Link>
-          </p>
+          <button type="submit" className={styles.btnPrimary} disabled={loading}>
+            {loading ? '로그인 중...' : '로그인'}
+          </button>
+        </form>
 
-          <p className={styles.footerText}>
-            By continuing, you agree to our{' '}
-            <a href="/terms" className={styles.footerLink}>Terms of Service</a>
-            {' '}and{' '}
-            <a href="/privacy" className={styles.footerLink}>Privacy Policy</a>
-          </p>
-
+        <div className={styles.divider}>
+          <span className={styles.dividerLine} />
+          <span className={styles.dividerText}>다른 방법으로 로그인</span>
+          <span className={styles.dividerLine} />
         </div>
+
+        <div className={styles.socialButtons}>
+          <button type="button" className={styles.btnSocial}>
+            <GoogleIcon /> Google
+          </button>
+          <button type="button" className={styles.btnSocial}>
+            <AppleIcon /> Apple
+          </button>
+        </div>
+
+        <p className={styles.signupText}>
+          처음이신가요?{' '}
+          <Link to="/register" className={styles.link}>계정 만들기</Link>
+        </p>
+
+        <p className={styles.footerText}>
+          계속하면 <a href="/terms" className={styles.footerLink}>이용약관</a>과{' '}
+          <a href="/privacy" className={styles.footerLink}>개인정보 처리방침</a>에 동의하게 됩니다.
+        </p>
       </div>
     </div>
   )

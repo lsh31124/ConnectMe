@@ -1,0 +1,23 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 34%;
+  font-weight: 700;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tint0 { background: #c9dcff; color: #173f86; }
+.tint1 { background: #ffd4c9; color: #7c2412; }
+.tint2 { background: #dcd3ff; color: #46309a; }
+.tint3 { background: #ffe6a6; color: #5f4500; }
+.tint4 { background: #cdebd9; color: #1c5638; }
+.tint5 { background: #f6cfe0; color: #7a1f4c; }
