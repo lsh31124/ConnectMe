@@ -1,5 +1,6 @@
 import { useNavigate, Link } from 'react-router-dom'
 import useAuthStore from '../store/useAuthStore'
+import TabBar from '../components/TabBar'
 import styles from './SettingsPage.module.css'
 
 function ChevronIcon() {
@@ -64,71 +65,42 @@ export default function SettingsPage() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
-        <span className={styles.headerTitle}>설정</span>
+        <h1 className={styles.headerTitle}>설정</h1>
       </header>
 
-      <section className={styles.section}>
-        <p className={styles.sectionLabel}>계정</p>
-        <Link to="/profile" className={styles.menuItem}>
-          <span className={styles.menuIcon}><PersonIcon /></span>
-          <span className={styles.menuText}>내 프로필</span>
-          <span className={styles.menuArrow}><ChevronIcon /></span>
-        </Link>
-        <div className={styles.menuItem} style={{ cursor: 'default', opacity: 0.4 }}>
-          <span className={styles.menuIcon}><LockIcon /></span>
-          <span className={styles.menuText}>개인정보 보호</span>
-          <span className={styles.menuArrow}><ChevronIcon /></span>
-        </div>
-      </section>
+      <div className={styles.body}>
+        <section className={styles.section}>
+          <p className={styles.sectionLabel}>계정</p>
+          <Link to="/profile" className={styles.menuItem}>
+            <span className={styles.menuIcon}><PersonIcon /></span>
+            <span className={styles.menuText}>내 프로필</span>
+            <span className={styles.menuArrow}><ChevronIcon /></span>
+          </Link>
+          <div className={`${styles.menuItem} ${styles.menuItemDisabled}`} aria-disabled="true">
+            <span className={styles.menuIcon}><LockIcon /></span>
+            <span className={styles.menuText}>개인정보 보호</span>
+            <span className={styles.menuArrow}><ChevronIcon /></span>
+          </div>
+        </section>
 
-      <section className={styles.section}>
-        <p className={styles.sectionLabel}>앱</p>
-        <div className={styles.menuItem} style={{ cursor: 'default', opacity: 0.4 }}>
-          <span className={styles.menuIcon}><BellIcon /></span>
-          <span className={styles.menuText}>알림</span>
-          <span className={styles.menuArrow}><ChevronIcon /></span>
-        </div>
-      </section>
+        <section className={styles.section}>
+          <p className={styles.sectionLabel}>앱</p>
+          <div className={`${styles.menuItem} ${styles.menuItemDisabled}`} aria-disabled="true">
+            <span className={styles.menuIcon}><BellIcon /></span>
+            <span className={styles.menuText}>알림</span>
+            <span className={styles.menuArrow}><ChevronIcon /></span>
+          </div>
+        </section>
 
-      <section className={styles.section}>
-        <button className={styles.logoutBtn} onClick={handleLogout}>
-          <span className={styles.menuIcon}><LogoutIcon /></span>
-          <span className={styles.logoutText}>로그아웃</span>
-        </button>
-      </section>
+        <section className={styles.section}>
+          <button className={styles.logoutBtn} onClick={handleLogout}>
+            <span className={styles.menuIcon}><LogoutIcon /></span>
+            <span className={styles.logoutText}>로그아웃</span>
+          </button>
+        </section>
+      </div>
 
-      <nav className={styles.tabBar}>
-        <Link to="/chats" className={styles.tabItem}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
-          </svg>
-          CHATS
-        </Link>
-        <Link to="/friends" className={styles.tabItem}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-            <path d="M23 21v-2a4 4 0 00-3-3.87" />
-            <path d="M16 3.13a4 4 0 010 7.75" />
-          </svg>
-          FRIENDS
-        </Link>
-        <Link to="/chats" className={styles.tabItem}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
-          </svg>
-          HOME
-        </Link>
-        <Link to="/settings" className={`${styles.tabItem} ${styles.tabItemActive}`}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="5" cy="12" r="1" />
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-          </svg>
-          MORE
-        </Link>
-      </nav>
+      <TabBar active="more" />
     </div>
   )
 }

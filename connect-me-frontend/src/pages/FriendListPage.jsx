@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './FriendListPage.module.css'
+import Avatar from '../components/Avatar'
+import TabBar from '../components/TabBar'
 import { getFriends, getFriendRequests, acceptFriend, rejectFriend } from '../api/friendApi'
 
 function BackIcon() {
@@ -59,8 +61,6 @@ export default function FriendListPage() {
     }
   }
 
-  const initial = (name) => name?.charAt(0)?.toUpperCase() ?? '?'
-
   return (
     <div className={styles.container}>
       <div className={styles.card}>
@@ -69,7 +69,7 @@ export default function FriendListPage() {
           <button className={styles.backBtn} onClick={() => navigate(-1)} aria-label="뒤로">
             <BackIcon />
           </button>
-          <span className={styles.headerTitle}>친구</span>
+          <h1 className={styles.headerTitle}>친구</h1>
         </div>
 
         {error && <p className={styles.errorMsg}>{error}</p>}
@@ -86,6 +86,7 @@ export default function FriendListPage() {
             onClick={() => setActiveTab('requests')}
           >
             친구 요청
+            {requests.length > 0 && <span className={styles.count}>{requests.length}</span>}
           </button>
         </div>
 
@@ -98,7 +99,7 @@ export default function FriendListPage() {
             ) : (
               friends.map((f) => (
                 <div key={f.id} className={styles.item}>
-                  <div className={styles.avatar}>{initial(f.name)}</div>
+                  <Avatar name={f.name} size={48} />
                   <div className={styles.info}>
                     <p className={styles.name}>{f.name}</p>
                     <p className={styles.email}>{f.email}</p>
@@ -112,7 +113,7 @@ export default function FriendListPage() {
             ) : (
               requests.map((r) => (
                 <div key={r.id} className={styles.item}>
-                  <div className={styles.avatar}>{initial(r.name)}</div>
+                  <Avatar name={r.name} size={48} />
                   <div className={styles.info}>
                     <p className={styles.name}>{r.name}</p>
                     <p className={styles.email}>{r.email}</p>
@@ -140,6 +141,8 @@ export default function FriendListPage() {
         </div>
 
       </div>
+
+      <TabBar active="friends" />
     </div>
   )
 }

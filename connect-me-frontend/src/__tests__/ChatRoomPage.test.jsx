@@ -116,4 +116,26 @@ describe('ChatRoomPage', () => {
       expect(input.value).toBe('')
     })
   })
+
+  it('같은 사람이 같은 분에 연달아 보낸 메시지는 마지막에만 시간을 표시한다', async () => {
+    getMessages.mockResolvedValue({
+      data: {
+        // API는 최신순으로 내려준다
+        messages: [
+          { id: 4, senderId: 100, content: '넷', createdAt: '2024-01-01T10:31:20', deleted: false },
+          { id: 3, senderId: 99, content: '셋', createdAt: '2024-01-01T10:31:00', deleted: false },
+          { id: 2, senderId: 99, content: '둘', createdAt: '2024-01-01T10:30:40', deleted: false },
+          { id: 1, senderId: 99, content: '하나', createdAt: '2024-01-01T10:30:00', deleted: false },
+        ],
+        nextCursor: null,
+      },
+    })
+
+    render(<MemoryRouter><ChatRoomPage /></MemoryRouter>)
+
+    await waitFor(() => expect(screen.getByText('하나')).toBeInTheDocument())
+
+    expect(screen.getAllByText(/10:30/)).toHaveLength(1)
+    expect(screen.getAllByText(/10:31/)).toHaveLength(2)
+  })
 })

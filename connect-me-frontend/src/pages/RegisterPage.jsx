@@ -1,18 +1,8 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import styles from './RegisterPage.module.css'
+import styles from './Auth.module.css'
+import BrandHero from '../components/BrandHero'
 import useAuthStore from '../store/useAuthStore'
-
-function ChatIcon() {
-  return (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M8 10H16M8 14H13M7 4H17C18.1046 4 19 4.8954 19 6V14C19 15.1046 18.1046 16 17 16H13L9 20V16H7C5.8954 16 5 15.1046 5 14V6C5 4.8954 5.8954 4 7 4Z"
-        stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
 
 function PersonIcon() {
   return (
@@ -84,79 +74,70 @@ export default function RegisterPage() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.card}>
+      <BrandHero subtitle="Create your account" compact />
 
-        <div className={styles.hero} />
-
-        <div className={styles.content}>
-
-          <div className={styles.iconWrap}>
-            <div className={styles.appIcon}><ChatIcon /></div>
+      <div className={styles.content}>
+        <form onSubmit={handleSubmit} noValidate>
+          <label className={styles.fieldLabel} htmlFor="name">Name</label>
+          <div className={styles.inputWrap}>
+            <span className={styles.inputIcon}><PersonIcon /></span>
+            <input
+              id="name"
+              type="text"
+              className={styles.input}
+              placeholder="이름을 입력하세요"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              autoComplete="name"
+            />
           </div>
 
-          <h1 className={styles.title}>Connect Me</h1>
-          <p className={styles.subtitle}>Create your account</p>
+          <label className={styles.fieldLabel} htmlFor="email">Email</label>
+          <div className={styles.inputWrap}>
+            <span className={styles.inputIcon}><MailIcon /></span>
+            <input
+              id="email"
+              type="email"
+              className={styles.input}
+              placeholder="이메일을 입력하세요"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+            />
+          </div>
 
-          <form onSubmit={handleSubmit} noValidate>
-            <p className={styles.fieldLabel}>Name</p>
-            <div className={styles.inputWrap}>
-              <span className={styles.inputIcon}><PersonIcon /></span>
-              <input
-                type="text"
-                className={styles.input}
-                placeholder="이름을 입력하세요"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                autoComplete="name"
-              />
-            </div>
+          <label className={styles.fieldLabel} htmlFor="password">Password</label>
+          <div className={styles.inputWrap}>
+            <span className={styles.inputIcon}><LockIcon /></span>
+            <input
+              id="password"
+              type="password"
+              className={styles.input}
+              placeholder="비밀번호 8자 이상"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="new-password"
+            />
+          </div>
 
-            <p className={styles.fieldLabel}>Email</p>
-            <div className={styles.inputWrap}>
-              <span className={styles.inputIcon}><MailIcon /></span>
-              <input
-                type="email"
-                className={styles.input}
-                placeholder="이메일을 입력하세요"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-              />
-            </div>
+          {error && <p className={styles.errorText} role="alert">{error}</p>}
 
-            <p className={styles.fieldLabel}>Password</p>
-            <div className={styles.inputWrap}>
-              <span className={styles.inputIcon}><LockIcon /></span>
-              <input
-                type="password"
-                className={styles.input}
-                placeholder="비밀번호 8자 이상"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="new-password"
-              />
-            </div>
+          <button type="submit" className={styles.btnPrimary} disabled={loading}>
+            {loading ? 'Loading...' : 'Create Account'}
+          </button>
+        </form>
 
-            {error && <p className={styles.errorText}>{error}</p>}
+        <p className={styles.signupText}>
+          Already have an account?{' '}
+          <Link to="/login" className={styles.link}>Sign in</Link>
+        </p>
 
-            <button type="submit" className={styles.btnPrimary} disabled={loading}>
-              {loading ? 'Loading...' : 'Create Account'}
-            </button>
-          </form>
-
-          <p className={styles.signupText}>
-            Already have an account?{' '}
-            <Link to="/login" className={styles.link}>Sign in</Link>
-          </p>
-
-          <p className={styles.footerText}>
-            By continuing, you agree to our{' '}
-            <a href="/terms" className={styles.footerLink}>Terms of Service</a>
-            {' '}and{' '}
-            <a href="/privacy" className={styles.footerLink}>Privacy Policy</a>
-          </p>
-
-        </div>
+        <p className={styles.footerText}>
+          By continuing, you agree to our{' '}
+          <a href="/terms" className={styles.footerLink}>Terms of Service</a>
+          {' '}and{' '}
+          <a href="/privacy" className={styles.footerLink}>Privacy Policy</a>
+        </p>
       </div>
     </div>
   )

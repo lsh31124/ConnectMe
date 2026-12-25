@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Client } from '@stomp/stompjs'
 import styles from './ChatRoomPage.module.css'
+import Avatar from '../components/Avatar'
 import useAuthStore from '../store/useAuthStore'
 import { getChatRoomDetail } from '../api/chatApi'
 import { getMessages } from '../api/messageApi'
@@ -76,14 +77,13 @@ function EmojiIcon() {
   )
 }
 
-function getInitial(name) {
-  if (!name) return '?'
-  return name.charAt(0).toUpperCase()
-}
-
 function formatTime(isoString) {
   if (!isoString) return ''
-  return new Date(isoString).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+  return new Date(isoString).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' })
+}
+
+function isSameMinute(a, b) {
+  return formatTime(a.createdAt) === formatTime(b.createdAt)
 }
 
 export default function ChatRoomPage() {
@@ -169,12 +169,10 @@ export default function ChatRoomPage() {
         </button>
 
         <div className={styles.headerInfo}>
-          <div className={styles.avatar}>
-            {getInitial(roomDetail?.name)}
-          </div>
+          <Avatar name={roomDetail?.name} src={roomDetail?.profileImage} size={40} />
           <div className={styles.headerTextWrap}>
             <p className={styles.headerName}>{roomDetail?.name ?? '...'}</p>
-            <p className={styles.headerStatus}>{connected ? 'Online' : '연결 중...'}</p>
+            <p className={`${styles.headerStatus} ${connected ? styles.headerStatusOnline : ''}`}>{connected ? 'Online' : '연결 중...'}</p>
           </div>
         </div>
 
@@ -202,29 +200,32 @@ export default function ChatRoomPage() {
 
         {messages.map((msg, idx) => {
           const isMine = msg.senderId === myUserId
+          const prev = messages[idx - 1]
+          const next = messages[idx + 1]
+          const joinsPrev = prev?.senderId === msg.senderId
+          const joinsNext = next?.senderId === msg.senderId
+          const showTime = !joinsNext || !isSameMinute(msg, next)
+
+          const rowClass = [
+            styles.msgRow,
+            isMine && styles.msgRowMine,
+            joinsPrev && styles.joinsPrev,
+            joinsNext && styles.joinsNext,
+          ].filter(Boolean).join(' ')
+
           return (
-            <div
-              key={msg.id ?? idx}
-              className={`${styles.msgRow} ${isMine ? styles.msgRowMine : ''}`}
-            >
+            <div key={msg.id ?? idx} className={rowClass}>
               {!isMine && (
-                <div className={styles.avatarSmall}>
-                  {getInitial(roomDetail?.name)}
+                <div className={styles.avatarSlot}>
+                  {!joinsNext && <Avatar name={roomDetail?.name} src={roomDetail?.profileImage} size={32} />}
                 </div>
               )}
-              <div className={`${styles.msgContent} ${isMine ? styles.msgContentMine : ''}`}>
-                <div
-                  className={`${styles.bubble} ${isMine ? styles.bubbleMine : styles.bubbleOther} ${msg.deleted ? styles.bubbleDeleted : ''}`}
-                >
-                  {msg.deleted ? '삭제된 메시지입니다.' : (msg.content ?? '')}
-                </div>
-                <p
-                  className={styles.timeText}
-                  style={{ textAlign: isMine ? 'right' : 'left' }}
-                >
-                  {formatTime(msg.createdAt)}
-                </p>
+              <div
+                className={`${styles.bubble} ${isMine ? styles.bubbleMine : styles.bubbleOther} ${msg.deleted ? styles.bubbleDeleted : ''}`}
+              >
+                {msg.deleted ? '삭제된 메시지입니다.' : (msg.content ?? '')}
               </div>
+              {showTime && <p className={styles.timeText}>{formatTime(msg.createdAt)}</p>}
             </div>
           )
         })}
@@ -247,7 +248,11 @@ export default function ChatRoomPage() {
         <button className={styles.iconBtn} aria-label="이모지">
           <EmojiIcon />
         </button>
-        <button className={styles.sendBtn} onClick={handleSend} aria-label="전송">
+        <button
+          className={`${styles.sendBtn} ${inputText.trim() ? styles.sendBtnReady : ''}`}
+          onClick={handleSend}
+          aria-label="전송"
+        >
           <SendIcon />
         </button>
       </div>
