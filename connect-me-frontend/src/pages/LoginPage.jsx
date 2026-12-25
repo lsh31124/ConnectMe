@@ -72,11 +72,11 @@ export default function LoginPage() {
 
   return (
     <div className={styles.container}>
-      <BrandHero subtitle="The world's most secure messaging app" />
+      <BrandHero subtitle="함께 일하는 사람들과 나누는 대화" />
 
       <div className={styles.content}>
         <form onSubmit={handleSubmit} noValidate>
-          <label className={styles.fieldLabel} htmlFor="email">Email</label>
+          <label className={styles.fieldLabel} htmlFor="email">이메일</label>
           <div className={styles.inputWrap}>
             <span className={styles.inputIcon}><MailIcon /></span>
             <input
@@ -90,7 +90,7 @@ export default function LoginPage() {
             />
           </div>
 
-          <label className={styles.fieldLabel} htmlFor="password">Password</label>
+          <label className={styles.fieldLabel} htmlFor="password">비밀번호</label>
           <div className={styles.inputWrap}>
             <span className={styles.inputIcon}><LockIcon /></span>
             <input
@@ -107,13 +107,13 @@ export default function LoginPage() {
           {error && <p className={styles.errorText} role="alert">{error}</p>}
 
           <button type="submit" className={styles.btnPrimary} disabled={loading}>
-            {loading ? 'Loading...' : 'Continue'}
+            {loading ? '로그인 중...' : '로그인'}
           </button>
         </form>
 
         <div className={styles.divider}>
           <span className={styles.dividerLine} />
-          <span className={styles.dividerText}>OR CONNECT WITH</span>
+          <span className={styles.dividerText}>다른 방법으로 로그인</span>
           <span className={styles.dividerLine} />
         </div>
 
@@ -127,15 +127,13 @@ export default function LoginPage() {
         </div>
 
         <p className={styles.signupText}>
-          New to Connect Me?{' '}
-          <Link to="/register" className={styles.link}>Create an account</Link>
+          처음이신가요?{' '}
+          <Link to="/register" className={styles.link}>계정 만들기</Link>
         </p>
 
         <p className={styles.footerText}>
-          By continuing, you agree to our{' '}
-          <a href="/terms" className={styles.footerLink}>Terms of Service</a>
-          {' '}and{' '}
-          <a href="/privacy" className={styles.footerLink}>Privacy Policy</a>
+          계속하면 <a href="/terms" className={styles.footerLink}>이용약관</a>과{' '}
+          <a href="/privacy" className={styles.footerLink}>개인정보 처리방침</a>에 동의하게 됩니다.
         </p>
       </div>
     </div>

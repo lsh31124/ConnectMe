@@ -25,7 +25,7 @@
 
 .sectionLabel {
   padding: 8px 12px 4px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: 13px;
   font-weight: 600;
 }
@@ -65,16 +65,16 @@
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  background: var(--sea-tint);
-  border-radius: 38%;
-  color: var(--sea);
+  background: var(--mist);
+  border-radius: 12px;
+  color: var(--navy);
 }
 
 .menuText { flex: 1; }
 
 .menuArrow {
   display: flex;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .logoutBtn:hover { background: var(--danger-tint); }
@@ -84,5 +84,4 @@
 @media (min-width: 900px) {
   .header { padding: 28px 40px 16px; }
   .body { width: 100%; max-width: 620px; padding: 0 28px 24px; }
-  .container > nav { display: none; }
 }

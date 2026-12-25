@@ -2,31 +2,13 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useMatch } from 'react-router-dom'
 import styles from './ChatListPage.module.css'
 import Avatar from '../components/Avatar'
-import TabBar from '../components/TabBar'
+import { PlusIcon } from '../components/icons'
 import { getChatRooms, createDirectRoom } from '../api/chatApi'
 import { searchUsers } from '../api/userApi'
-import { toneFor, toneVars } from '../utils/tone'
-
-function activeTab(pathname) {
-  if (pathname.startsWith('/friends')) return 'friends'
-  if (pathname.startsWith('/settings') || pathname.startsWith('/profile')) return 'more'
-  return 'chats'
-}
 
 function roomPreview(room) {
   if (room.lastMessage) return room.lastMessage
-  if (room.type === 'GROUP' && room.memberCount) return `멤버 ${room.memberCount}명`
-  return null
-}
-
-function EditIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
-      <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
-    </svg>
-  )
+  return room.type === 'GROUP' ? `멤버 ${room.memberCount}명` : '1:1 대화'
 }
 
 function SearchIcon() {
@@ -108,9 +90,9 @@ export default function ChatListPage() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
-        <h1 className={styles.headerTitle}>Messages</h1>
+        <h1 className={styles.headerTitle}>Connect Me</h1>
         <button className={styles.iconBtn} aria-label="새 채팅" onClick={() => setShowModal(true)}>
-          <EditIcon />
+          <PlusIcon />
         </button>
       </header>
 
@@ -159,7 +141,7 @@ export default function ChatListPage() {
           <input
             type="text"
             className={styles.searchInput}
-            placeholder="Search conversations..."
+            placeholder="대화방 이름 검색"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -187,23 +169,21 @@ export default function ChatListPage() {
 
         {!loading && !error && filtered.map((room) => {
           const isOpen = String(room.id) === openRoomId
-          const preview = roomPreview(room)
           return (
             <Link
               key={room.id}
               to={`/chats/${room.id}`}
               className={`${styles.chatItem} ${isOpen ? styles.chatItemOpen : ''}`}
-              style={toneVars(toneFor(room.id))}
               aria-current={isOpen ? 'page' : undefined}
             >
               <div className={styles.profileWrap}>
-                <Avatar name={room.name} src={room.profileImage} size={36} />
+                <Avatar name={room.name} src={room.profileImage} size={42} />
                 {room.isOnline && <span className={styles.onlineDot} />}
               </div>
 
               <div className={styles.chatInfo}>
                 <p className={styles.chatName}>{room.name}</p>
-                {preview && <p className={styles.lastMessage}>{preview}</p>}
+                <p className={styles.lastMessage}>{roomPreview(room)}</p>
               </div>
 
               <div className={styles.chatMeta}>
@@ -216,8 +196,6 @@ export default function ChatListPage() {
           )
         })}
       </div>
-
-      <TabBar active={activeTab(pathname)} />
     </div>
   )
 }

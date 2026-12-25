@@ -1,6 +1,5 @@
 import { useNavigate, Link } from 'react-router-dom'
 import useAuthStore from '../store/useAuthStore'
-import TabBar from '../components/TabBar'
 import styles from './SettingsPage.module.css'
 
 function ChevronIcon() {
@@ -99,8 +98,6 @@ export default function SettingsPage() {
           </button>
         </section>
       </div>
-
-      <TabBar active="more" />
     </div>
   )
 }

@@ -1,18 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { buildTimeline, formatGap, formatDay } from '../utils/chatTimeline'
+import { buildTimeline, formatDay } from '../utils/chatTimeline'
 
 const msg = (id, senderId, createdAt) => ({ id, senderId, createdAt, content: `m${id}` })
-
-describe('formatGap', () => {
-  it('한 시간 미만이면 표시하지 않는다', () => {
-    expect(formatGap(59 * 60000)).toBeNull()
-  })
-
-  it('시간과 분을 읽기 쉽게 표시한다', () => {
-    expect(formatGap(60 * 60000)).toBe('1시간 뒤')
-    expect(formatGap(80 * 60000)).toBe('1시간 20분 뒤')
-  })
-})
 
 describe('formatDay', () => {
   const now = new Date('2026-12-25T12:00:00')
@@ -36,15 +25,14 @@ describe('buildTimeline', () => {
       msg(3, 1, '2026-12-25T10:01:00'),
     ])
     expect(rows.map((r) => Boolean(r.day))).toEqual([true, false, true])
-    expect(rows[2].gap).toBeNull()
+    expect(rows[2].joinsPrev).toBe(false)
   })
 
-  it('한 시간 이상 비면 간격을 표시하고 묶음을 끊는다', () => {
+  it('한 시간 이상 비면 묶음을 끊는다', () => {
     const rows = buildTimeline([
       msg(1, 1, '2026-12-25T10:00:00'),
       msg(2, 1, '2026-12-25T12:30:00'),
     ])
-    expect(rows[1].gap).toBe('2시간 30분 뒤')
     expect(rows[0].joinsNext).toBe(false)
     expect(rows[1].joinsPrev).toBe(false)
   })
@@ -63,6 +51,6 @@ describe('buildTimeline', () => {
   it('createdAt이 없어도 깨지지 않는다', () => {
     const rows = buildTimeline([msg(1, 1, null), msg(2, 1, undefined)])
     expect(rows).toHaveLength(2)
-    expect(rows.every((r) => !r.day && !r.gap)).toBe(true)
+    expect(rows.every((r) => !r.day)).toBe(true)
   })
 })

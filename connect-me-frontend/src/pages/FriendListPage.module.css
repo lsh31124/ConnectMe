@@ -26,7 +26,7 @@
   height: 44px;
   background: none;
   border: none;
-  border-radius: 38%;
+  border-radius: 12px;
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -69,14 +69,14 @@
 
 .tabBtnActive {
   background: var(--surface);
-  color: var(--sea);
+  color: var(--navy);
   font-weight: 700;
 }
 
 .count {
   min-width: 20px;
   padding: 0 6px;
-  background: var(--coral);
+  background: var(--accent);
   border-radius: 10px 10px 3px 10px;
   color: var(--ink);
   font-size: 12px;
@@ -130,8 +130,8 @@
   transition: background 0.15s;
 }
 
-.btnAccept { background: var(--sea); color: #fff; }
-.btnAccept:hover { background: var(--sea-deep); }
+.btnAccept { background: var(--navy); color: #fff; }
+.btnAccept:hover { background: var(--navy-raised); }
 
 .btnReject { background: var(--mist); color: var(--ink-2); }
 .btnReject:hover { background: var(--danger-tint); color: var(--danger); }
@@ -167,5 +167,4 @@
   }
   .emptyMsg, .loadingMsg { grid-column: 1 / -1; padding: 48px 12px; text-align: left; }
   .errorMsg { margin-left: 40px; margin-right: 40px; }
-  .container > nav { display: none; }
 }

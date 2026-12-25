@@ -1,31 +1,33 @@
 import { Outlet, useLocation, useMatch } from 'react-router-dom'
 import ChatListPage from '../pages/ChatListPage'
-import { NEUTRAL_TONE, toneFor, toneVars } from '../utils/tone'
+import SidebarProfile from './SidebarProfile'
+import TabBar from './TabBar'
 import styles from './Workspace.module.css'
 
 export function EmptyPane() {
   return (
     <div className={styles.empty}>
-      <p className={styles.emptyTitle}>왼쪽에서 대화를 고르면 여기에 펼쳐집니다</p>
-      <p className={styles.emptyHint}>대화방마다 색이 달라서, 지금 어느 방에 쓰고 있는지 바로 알 수 있어요.</p>
+      <p className={styles.emptyTitle}>왼쪽에서 대화를 고르면 여기에 열려요</p>
+      <p className={styles.emptyHint}>새로 시작하려면 목록 위의 + 버튼을 누르세요.</p>
     </div>
   )
 }
 
+/** 넓은 화면은 목록과 내용을 나란히, 좁은 화면은 하나씩 보여준다. */
 export default function Workspace() {
-  const { pathname } = useLocation()
-  const roomId = useMatch('/chats/:roomId')?.params.roomId
-  const isIndex = pathname === '/chats'
-  const tone = roomId ? toneFor(roomId) : NEUTRAL_TONE
+  const isIndex = useLocation().pathname === '/chats'
+  const inRoom = Boolean(useMatch('/chats/:roomId'))
 
   return (
-    <div className={`${styles.desk} ${isIndex ? styles.showIndex : styles.showSheet}`}>
-      <aside className={styles.index}>
+    <div className={`${styles.workspace} ${isIndex ? styles.showSidebar : styles.showContent}`}>
+      <aside className={styles.sidebar}>
         <ChatListPage />
+        <SidebarProfile />
       </aside>
-      <main className={styles.sheet} style={toneVars(tone)}>
+      <main className={styles.content}>
         <Outlet />
       </main>
+      {!inRoom && <TabBar />}
     </div>
   )
 }

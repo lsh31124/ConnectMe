@@ -2,10 +2,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import Workspace, { EmptyPane } from '../components/Workspace'
-import { toneFor } from '../utils/tone'
 import * as chatApi from '../api/chatApi'
+import * as userApi from '../api/userApi'
 
 vi.mock('../api/chatApi')
+vi.mock('../api/userApi')
 
 const renderAt = (path) => render(
   <MemoryRouter initialEntries={[path]}>
@@ -20,6 +21,7 @@ const renderAt = (path) => render(
 
 beforeEach(() => {
   vi.resetAllMocks()
+  userApi.getMyProfile.mockResolvedValue({ data: { name: '정하늘', statusMessage: '회의 중' } })
   chatApi.getChatRooms.mockResolvedValue({
     data: [
       { id: 1, name: '김서연', type: 'DIRECT', memberCount: 2 },
@@ -47,18 +49,9 @@ describe('Workspace', () => {
     expect(screen.getByText(/대화를 고르면/)).toBeInTheDocument()
   })
 
-  it('그룹 대화방은 미리보기가 없을 때 인원수를 보여준다', async () => {
+  it('사이드바 아래에 내 이름과 상태메시지를 보여준다', async () => {
     renderAt('/chats')
-    expect(await screen.findByText('멤버 6명')).toBeInTheDocument()
-  })
-})
-
-describe('toneFor', () => {
-  it('같은 키는 숫자든 문자열이든 같은 색을 쓴다', () => {
-    expect(toneFor(3)).toEqual(toneFor('3'))
-  })
-
-  it('번호가 이어지는 대화방은 서로 다른 색을 쓴다', () => {
-    expect(new Set([1, 2, 3, 4, 5, 6].map((id) => toneFor(id).tint)).size).toBe(6)
+    expect(await screen.findByText('정하늘')).toBeInTheDocument()
+    expect(screen.getByText('회의 중')).toBeInTheDocument()
   })
 })

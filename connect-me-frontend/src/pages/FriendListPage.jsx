@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './FriendListPage.module.css'
 import Avatar from '../components/Avatar'
-import TabBar from '../components/TabBar'
 import { getFriends, getFriendRequests, acceptFriend, rejectFriend } from '../api/friendApi'
 
 function BackIcon() {
@@ -141,8 +140,6 @@ export default function FriendListPage() {
         </div>
 
       </div>
-
-      <TabBar active="friends" />
     </div>
   )
 }

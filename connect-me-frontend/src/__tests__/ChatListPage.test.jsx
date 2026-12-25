@@ -52,8 +52,8 @@ describe('ChatListPage', () => {
 
     render(<MemoryRouter><ChatListPage /></MemoryRouter>)
 
-    expect(screen.getByText('Messages')).toBeInTheDocument()
-    expect(screen.getByPlaceholderText(/Search conversations/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Connect Me' })).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('대화방 이름 검색')).toBeInTheDocument()
 
     await waitFor(() => {
       expect(screen.queryByText(/로딩 중/i)).not.toBeInTheDocument()
@@ -131,7 +131,7 @@ describe('ChatListPage', () => {
       expect(screen.getByText('Sarah Wilson')).toBeInTheDocument()
     })
 
-    fireEvent.change(screen.getByPlaceholderText(/Search conversations/i), {
+    fireEvent.change(screen.getByPlaceholderText('대화방 이름 검색'), {
       target: { value: 'Design' },
     })
 
@@ -142,16 +142,17 @@ describe('ChatListPage', () => {
     })
   })
 
-  it('하단 탭바에 CHATS, FRIENDS, HOME, MORE를 렌더링한다', async () => {
-    chatApi.getChatRooms.mockResolvedValue({ data: [] })
+  it('마지막 메시지가 없으면 대화방 종류를 보여준다', async () => {
+    chatApi.getChatRooms.mockResolvedValue({
+      data: [
+        { id: 1, name: '김서연', type: 'DIRECT', memberCount: 2 },
+        { id: 2, name: '디자인팀', type: 'GROUP', memberCount: 6 },
+      ],
+    })
 
     render(<MemoryRouter><ChatListPage /></MemoryRouter>)
 
-    await waitFor(() => {
-      expect(screen.getByText('CHATS')).toBeInTheDocument()
-      expect(screen.getByText('FRIENDS')).toBeInTheDocument()
-      expect(screen.getByText('HOME')).toBeInTheDocument()
-      expect(screen.getByText('MORE')).toBeInTheDocument()
-    })
+    expect(await screen.findByText('1:1 대화')).toBeInTheDocument()
+    expect(screen.getByText('멤버 6명')).toBeInTheDocument()
   })
 })

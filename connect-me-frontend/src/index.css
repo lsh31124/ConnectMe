@@ -1,28 +1,27 @@
 :root {
-  /* 색: 청록 바다색이 책상과 주요 동작, 산호색은 '새 소식'에만 쓴다. 대화방 색은 utils/tone.js에 있다 */
-  --ink: #12282e;
-  --ink-2: #4c6269;
-  --ink-3: #62767d;
-  --line: #dde6e8;
-  --mist: #e8eff1;
+  /* 네이비는 사이드바와 내 말풍선, 주황은 새 소식과 가장 중요한 버튼에만 쓴다 */
+  --navy: #14213d;
+  --navy-raised: #24345a;
+  --navy-selected: #2c3f6b;
+  --on-navy: #b3bfd9;
+  --accent: #ff7a59;
+
+  --ink: #14213d;
+  --ink-2: #59627a;
+  --line: #dde2ec;
+  --mist: #eef1f7;
   --surface: #ffffff;
-  --sea: #0f5c63;
-  --sea-deep: #0a464c;
-  --sea-tint: #dcedee;
-  --coral: #ff8b66;
   --danger: #b3261e;
   --danger-tint: #fbe9e7;
-  --desk: #0d474d;
-  --desk-raised: #1b5a60;
-  --on-desk: #d6ecea;
-  --online: #1fa971;
+  --success: #157a51;
+  --online: #2dbd7f;
 
-  --radius-control: 14px;
-  --radius-bubble: 20px;
-  --radius-joint: 6px;
+  --radius-control: 12px;
+  --radius-bubble: 16px;
+  --radius-joint: 4px;
 
-  --font: 'Wanted Sans Variable', 'Wanted Sans', -apple-system, BlinkMacSystemFont,
-    'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font: 'Gothic A1', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', system-ui, sans-serif;
 }
 
 *, *::before, *::after {
@@ -36,7 +35,7 @@ html, body {
 }
 
 body {
-  background: var(--desk);
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--font);
   line-height: 1.45;
@@ -50,7 +49,7 @@ button, input {
 }
 
 :where(:focus-visible) {
-  outline: 2px solid var(--sea);
+  outline: 2px solid var(--navy);
   outline-offset: 2px;
 }
 

@@ -1,64 +1,55 @@
-/*
- * 책상 위의 서류철. 왼쪽 색인 탭 가운데 열린 것만 오른쪽 종이와 이어진다.
- * 좁은 화면에서는 색인과 종이를 한 번에 하나씩 보여준다.
- */
-.desk {
+.workspace {
   display: flex;
-  width: 100%;
+  flex-direction: column;
   height: 100vh;
   height: 100dvh;
-  background: var(--desk);
 }
 
-.index,
-.sheet {
+.sidebar,
+.content {
   flex: 1;
   min-width: 0;
   min-height: 0;
 }
 
-.sheet {
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--navy);
+}
+
+.content {
   background: var(--surface);
   overflow: hidden;
 }
 
-.showIndex .sheet,
-.showSheet .index { display: none; }
+.showSidebar .content,
+.showContent .sidebar { display: none; }
 
 .empty {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   height: 100%;
   padding: 48px;
+  text-align: center;
 }
 
 .emptyTitle {
-  max-width: 14em;
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.25;
 }
 
 .emptyHint {
-  max-width: 28em;
-  margin-top: 14px;
+  margin-top: 8px;
   color: var(--ink-2);
-  font-size: 16px;
 }
 
 @media (min-width: 900px) {
-  .desk { padding: 14px 14px 14px 0; }
-
-  .showSheet .index { display: block; }
-  .showIndex .sheet { display: block; }
-
-  .index { flex: 0 0 336px; }
-
-  /* 탭과 같은 색의 책등이 종이 왼쪽을 따라 내려온다 */
-  .sheet {
-    border-left: 10px solid var(--tone-tint);
-    border-radius: 0 18px 18px 0;
-  }
+  .workspace { flex-direction: row; }
+  .showContent .sidebar { display: flex; }
+  .showSidebar .content { display: block; }
+  .sidebar { flex: 0 0 330px; }
 }
