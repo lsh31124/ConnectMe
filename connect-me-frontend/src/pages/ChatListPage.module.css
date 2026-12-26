@@ -167,6 +167,124 @@
   text-align: center;
 }
 
+/* 전체 / 그룹 */
+.views {
+  display: flex;
+  gap: 4px;
+  margin: 0 20px 10px;
+}
+
+.viewBtn {
+  height: 36px;
+  padding: 0 16px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  color: var(--on-navy);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.viewBtn:hover { color: #fff; }
+
+.viewBtnActive {
+  background: var(--navy-selected);
+  color: #fff;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  padding: 8px 12px;
+  color: var(--on-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sectionCount { margin-left: 2px; color: #fff; }
+
+.createLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.createLink:hover { background: var(--navy-raised); }
+
+.pinnedRow {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pinnedItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 76px;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pinnedItem:hover { background: var(--navy-raised); }
+.pinnedItem:focus-visible { outline-offset: -2px; }
+
+.pinnedName {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.groupRow { position: relative; }
+.groupRow .chatItem { padding-right: 52px; }
+
+.memberCount {
+  color: var(--on-navy);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.pinBtn {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-control);
+  color: var(--on-navy);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.pinBtn:hover { color: #fff; }
+.pinBtnOn { color: #fff; }
+.pinBtnOn svg { fill: currentColor; }
+
 /* 상태 */
 .emptyState,
 .loadingWrap {
@@ -306,6 +424,24 @@
 
 .userItem:hover { background: var(--mist); }
 .userItem:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.newGroup {
+  width: auto;
+  margin: 10px 12px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.newGroupIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--navy);
+  border-radius: 34%;
+  color: #fff;
+}
 
 .userInfo {
   display: flex;

@@ -17,6 +17,7 @@ export function EmptyPane() {
 export default function Workspace() {
   const isIndex = useLocation().pathname === '/chats'
   const inRoom = Boolean(useMatch('/chats/:roomId'))
+  const isCreatingGroup = Boolean(useMatch('/groups/new'))
 
   return (
     <div className={`${styles.workspace} ${isIndex ? styles.showSidebar : styles.showContent}`}>
@@ -27,7 +28,7 @@ export default function Workspace() {
       <main className={styles.content}>
         <Outlet />
       </main>
-      {!inRoom && <TabBar />}
+      {!inRoom && !isCreatingGroup && <TabBar />}
     </div>
   )
 }
