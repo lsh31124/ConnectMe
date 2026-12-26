@@ -71,7 +71,7 @@ npm install
 npm run dev
 ```
 
-`http://localhost:3000`으로 접속합니다. 개발 서버는 `/auth`, `/users`, `/friends`, `/chat-rooms` 요청을 백엔드(`localhost:8080`)로 프록시하고, WebSocket은 `ws://localhost:8080/ws`에 직접 연결합니다.
+`http://localhost:3000`으로 접속합니다. 개발 서버는 `/auth`, `/users`, `/friends`, `/chat-rooms`, `/messages` 요청을 백엔드(`localhost:8080`)로 프록시하고, WebSocket은 `ws://localhost:8080/ws`에 직접 연결합니다.
 
 ### 3. API 문서
 
