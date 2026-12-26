@@ -12,6 +12,16 @@ Spring Boot 4.0.5 + React 18 기반 실시간 메신저 웹 애플리케이션
 |---|---|---|
 | <img src="screenshots/app/friends.png" alt="친구 요청 화면" width="420"/> | <img src="screenshots/app/mobile-chats.png" alt="모바일 대화 목록" width="180"/> | <img src="screenshots/app/mobile-chat.png" alt="모바일 채팅방" width="180"/> |
 
+| 그룹 만들기 | 그룹 채팅방 |
+|---|---|
+| <img src="screenshots/app/group-create.png" alt="그룹 만들기 화면" width="420"/> | <img src="screenshots/app/group-chat.png" alt="그룹 채팅방 화면" width="420"/> |
+
+| 미디어·파일 | 모바일 그룹 채팅 목록 |
+|---|---|
+| <img src="screenshots/app/media-files.png" alt="미디어·파일 화면" width="420"/> | <img src="screenshots/app/mobile-groups.png" alt="모바일 그룹 채팅 목록" width="180"/> |
+
+미디어·파일 화면의 사진과 문서는 예시입니다. 파일 업로드 API가 아직 없어 올리기와 공유는 동작하지 않습니다.
+
 넓은 화면에서는 대화 목록과 내용을 나란히, 좁은 화면에서는 하나씩 보여줍니다.
 
 ## Tech Stack
