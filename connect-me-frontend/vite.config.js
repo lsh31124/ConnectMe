@@ -1,16 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import devProxy from './devProxy.js'
 
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
-    proxy: {
-      '/auth':       'http://localhost:8080',
-      '/users':      'http://localhost:8080',
-      '/chat-rooms': 'http://localhost:8080',
-      '/friends':    'http://localhost:8080',
-    },
+    proxy: devProxy,
   },
   test: {
     environment: 'jsdom',

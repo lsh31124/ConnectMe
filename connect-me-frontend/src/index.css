@@ -1,3 +1,29 @@
+:root {
+  /* 네이비는 사이드바와 내 말풍선, 주황은 새 소식과 가장 중요한 버튼에만 쓴다 */
+  --navy: #14213d;
+  --navy-raised: #24345a;
+  --navy-selected: #2c3f6b;
+  --on-navy: #b3bfd9;
+  --accent: #ff7a59;
+
+  --ink: #14213d;
+  --ink-2: #59627a;
+  --line: #dde2ec;
+  --mist: #eef1f7;
+  --surface: #ffffff;
+  --danger: #b3261e;
+  --danger-tint: #fbe9e7;
+  --success: #157a51;
+  --online: #2dbd7f;
+
+  --radius-control: 12px;
+  --radius-bubble: 16px;
+  --radius-joint: 4px;
+
+  --font: 'Gothic A1', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', system-ui, sans-serif;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -9,24 +35,36 @@ html, body {
 }
 
 body {
-  background: #ECEEF3;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.45;
+  word-break: keep-all;
   -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
 }
 
 #root {
   height: 100%;
-  display: flex;
-  justify-content: center;
 }
 
-.mobileFrame {
+.appFrame {
   width: 100%;
-  max-width: 480px;
   min-height: 100%;
-  background: #fff;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 8px 48px rgba(0,0,0,0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

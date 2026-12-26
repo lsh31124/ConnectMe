@@ -1,0 +1,72 @@
+/* 이름이 곧 대화: 왼쪽에서 온 말풍선과 오른쪽에서 보낸 말풍선이 맞물린다 */
+.hero {
+  --word: clamp(34px, 11.2vw, 52px);
+  background: var(--navy);
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 56px 28px 28px;
+}
+
+.compact {
+  --word: 32px;
+  padding-top: 32px;
+}
+
+.wordmark {
+  display: grid;
+  grid-template-columns: auto auto;
+  width: fit-content;
+  font-size: var(--word);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.connect,
+.me {
+  padding: 0.32em 0.5em 0.38em;
+  color: var(--ink);
+}
+
+.connect {
+  grid-area: 1 / 1;
+  background: #dbe3f4;
+  border-radius: 0.6em 0.6em 0 0.6em;
+  animation: fromLeft 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.me {
+  grid-area: 2 / 2;
+  background: var(--accent);
+  border-radius: 0 0.6em 0.6em 0.6em;
+  animation: fromRight 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.subtitle {
+  margin-top: 24px;
+  color: #dbe3f4;
+  font-size: 15px;
+}
+
+.compact .subtitle {
+  margin-top: 16px;
+}
+
+@keyframes fromLeft {
+  from { transform: translateX(-40px); opacity: 0; }
+}
+
+@keyframes fromRight {
+  from { transform: translateX(40px); opacity: 0; }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    --word: clamp(44px, 5vw, 84px);
+    display: flex;
+    flex: 1.1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px clamp(40px, 5vw, 80px);
+  }
+}

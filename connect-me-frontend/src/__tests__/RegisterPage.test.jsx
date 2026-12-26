@@ -27,13 +27,13 @@ describe('RegisterPage', () => {
     expect(screen.getByPlaceholderText(/이름/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/이메일/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/비밀번호/i)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /create account/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '계정 만들기' })).toBeInTheDocument()
   })
 
   it('빈 폼 제출 시 유효성 오류를 표시한다', async () => {
     render(<MemoryRouter><RegisterPage /></MemoryRouter>)
 
-    fireEvent.click(screen.getByRole('button', { name: /create account/i }))
+    fireEvent.click(screen.getByRole('button', { name: '계정 만들기' }))
 
     await waitFor(() => {
       expect(screen.getByText(/모든 항목을 입력해주세요/i)).toBeInTheDocument()
@@ -46,7 +46,7 @@ describe('RegisterPage', () => {
     fireEvent.change(screen.getByPlaceholderText(/이름/i), { target: { value: '홍길동' } })
     fireEvent.change(screen.getByPlaceholderText(/이메일/i), { target: { value: 'test@email.com' } })
     fireEvent.change(screen.getByPlaceholderText(/비밀번호/i), { target: { value: '1234567' } })
-    fireEvent.click(screen.getByRole('button', { name: /create account/i }))
+    fireEvent.click(screen.getByRole('button', { name: '계정 만들기' }))
 
     await waitFor(() => {
       expect(screen.getByText(/비밀번호는 8자 이상/i)).toBeInTheDocument()
@@ -61,7 +61,7 @@ describe('RegisterPage', () => {
     fireEvent.change(screen.getByPlaceholderText(/이름/i), { target: { value: '홍길동' } })
     fireEvent.change(screen.getByPlaceholderText(/이메일/i), { target: { value: 'test@email.com' } })
     fireEvent.change(screen.getByPlaceholderText(/비밀번호/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByRole('button', { name: /create account/i }))
+    fireEvent.click(screen.getByRole('button', { name: '계정 만들기' }))
 
     await waitFor(() => {
       expect(mockNavigate).toHaveBeenCalledWith('/login')
@@ -76,7 +76,7 @@ describe('RegisterPage', () => {
     fireEvent.change(screen.getByPlaceholderText(/이름/i), { target: { value: '홍길동' } })
     fireEvent.change(screen.getByPlaceholderText(/이메일/i), { target: { value: 'dup@email.com' } })
     fireEvent.change(screen.getByPlaceholderText(/비밀번호/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByRole('button', { name: /create account/i }))
+    fireEvent.click(screen.getByRole('button', { name: '계정 만들기' }))
 
     await waitFor(() => {
       expect(screen.getByText(/이미 사용 중인 이메일입니다/i)).toBeInTheDocument()
