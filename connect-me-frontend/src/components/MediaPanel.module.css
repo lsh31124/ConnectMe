@@ -1,0 +1,337 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(10 17 34 / 0.6);
+  animation: fade 0.18s ease-out;
+}
+
+.panel {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  height: 82vh;
+  height: 82dvh;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  animation: rise 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(48px); } }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs { display: flex; gap: 20px; }
+
+.tab {
+  height: 50px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab:hover { color: var(--ink); }
+
+.tabActive {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  background: none;
+  border: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.upload:disabled,
+.iconBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+.sampleNote {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  background: #fff0eb;
+  border-radius: var(--radius-control);
+  color: #5c1d0c;
+  font-size: 14px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.sectionHead:not(:first-child) { margin-top: 14px; }
+.sampleNote + .sectionHead { margin-top: 0; }
+
+.sectionTitle {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.textBtn {
+  height: 44px;
+  background: none;
+  border: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.textBtn:hover { color: var(--ink); }
+
+/* 체크박스는 숨기고 사진과 파일 아이콘으로 선택을 보여준다 */
+.hiddenCheck {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoMark {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgb(10 17 34 / 0.35);
+  border: 2px solid #fff;
+  border-radius: 8px;
+  color: transparent;
+}
+
+.hiddenCheck:checked ~ .photoMark {
+  background: var(--navy);
+  color: #fff;
+}
+
+.photo:has(:checked),
+.photo:has(:focus-visible) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--navy); }
+
+.morePhotos {
+  aspect-ratio: 1;
+  background: var(--mist);
+  border: none;
+  border-radius: var(--radius-control);
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.morePhotos:hover { background: var(--line); }
+
+.rows { list-style: none; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fileLabel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 14px;
+  min-width: 0;
+  padding: 8px;
+  margin-left: -8px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.fileLabel:hover,
+.linkRow:hover { background: var(--mist); }
+.fileLabel:has(:focus-visible) { outline: 2px solid var(--navy); }
+
+.linkRow {
+  gap: 14px;
+  padding: 8px;
+  margin: 0 -8px;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.fileIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.fileType {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.fileCheck { display: none; }
+
+.pdf { background: #ffd4c9; color: #7c2412; }
+.doc { background: #c9dcff; color: #173f86; }
+.sheet { background: #cdebd9; color: #1c5638; }
+.etc { background: var(--mist); color: var(--ink); }
+
+.hiddenCheck:checked ~ .fileIcon {
+  background: var(--navy);
+  color: #fff;
+}
+
+.hiddenCheck:checked ~ .fileIcon .fileType { display: none; }
+.hiddenCheck:checked ~ .fileIcon .fileCheck { display: flex; }
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowTitle {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowMeta {
+  display: flex;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.iconBtn,
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-control);
+}
+
+.iconBtn {
+  width: 40px;
+  height: 44px;
+  color: var(--ink-2);
+}
+
+.empty {
+  padding: 16px 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.footer {
+  display: flex;
+  gap: 10px;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.share {
+  flex: 1;
+  height: 50px;
+  background: var(--line);
+  border: none;
+  border-radius: var(--radius-control);
+  color: var(--ink-2);
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.close {
+  width: 50px;
+  height: 50px;
+  background: var(--mist);
+  cursor: pointer;
+}
+
+.close:hover { background: var(--line); }
+
+@media (min-width: 1200px) {
+  .backdrop { display: none; }
+
+  .panel {
+    position: static;
+    flex: 0 0 360px;
+    height: 100%;
+    margin: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    animation: none;
+  }
+
+  .top { padding-top: 24px; }
+}

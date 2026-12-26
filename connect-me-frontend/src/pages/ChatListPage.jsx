@@ -2,23 +2,14 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useMatch } from 'react-router-dom'
 import styles from './ChatListPage.module.css'
 import Avatar from '../components/Avatar'
-import { PlusIcon } from '../components/icons'
+import { FriendsIcon, PinIcon, PlusIcon, SearchIcon } from '../components/icons'
 import { getChatRooms, createDirectRoom } from '../api/chatApi'
 import { searchUsers } from '../api/userApi'
+import { loadPinnedRooms, savePinnedRooms } from '../utils/pinnedRooms'
 
 function roomPreview(room) {
   if (room.lastMessage) return room.lastMessage
   return room.type === 'GROUP' ? `멤버 ${room.memberCount}명` : '1:1 대화'
-}
-
-function SearchIcon() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="11" cy="11" r="8" />
-      <path d="M21 21l-4.35-4.35" />
-    </svg>
-  )
 }
 
 function EmptyBubbleIcon() {
@@ -30,6 +21,33 @@ function EmptyBubbleIcon() {
   )
 }
 
+function RoomLink({ room, isOpen, children }) {
+  return (
+    <Link
+      to={`/chats/${room.id}`}
+      className={`${styles.chatItem} ${isOpen ? styles.chatItemOpen : ''}`}
+      aria-current={isOpen ? 'page' : undefined}
+    >
+      <div className={styles.profileWrap}>
+        <Avatar name={room.name} src={room.profileImage} size={42} />
+        {room.isOnline && <span className={styles.onlineDot} />}
+      </div>
+
+      <div className={styles.chatInfo}>
+        <p className={styles.chatName}>{room.name}</p>
+        {children}
+      </div>
+
+      <div className={styles.chatMeta}>
+        <span className={styles.timeText}>{room.lastMessageTime}</span>
+        {room.unreadCount > 0 && (
+          <span className={styles.badge}>{room.unreadCount}</span>
+        )}
+      </div>
+    </Link>
+  )
+}
+
 export default function ChatListPage() {
   const { pathname } = useLocation()
   const openRoomId = useMatch('/chats/:roomId')?.params.roomId
@@ -37,6 +55,8 @@ export default function ChatListPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
+  const [view, setView] = useState('all')
+  const [pinnedIds, setPinnedIds] = useState(loadPinnedRooms)
 
   const [showModal, setShowModal] = useState(false)
   const [userQuery, setUserQuery] = useState('')
@@ -83,9 +103,19 @@ export default function ChatListPage() {
     }
   }
 
+  const togglePin = (roomId) => {
+    const next = pinnedIds.includes(roomId)
+      ? pinnedIds.filter((id) => id !== roomId)
+      : [...pinnedIds, roomId]
+    setPinnedIds(next)
+    savePinnedRooms(next)
+  }
+
   const filtered = (chatRooms ?? []).filter((room) =>
-    (room.name ?? '').toLowerCase().includes(searchQuery.toLowerCase())
+    (view === 'all' || room.type === 'GROUP')
+    && (room.name ?? '').toLowerCase().includes(searchQuery.toLowerCase())
   )
+  const pinnedGroups = filtered.filter((room) => pinnedIds.includes(room.id))
 
   return (
     <div className={styles.container}>
@@ -111,6 +141,10 @@ export default function ChatListPage() {
               onChange={(e) => setUserQuery(e.target.value)}
               autoFocus
             />
+            <Link to="/groups/new" className={`${styles.userItem} ${styles.newGroup}`} onClick={() => setShowModal(false)}>
+              <span className={styles.newGroupIcon}><FriendsIcon /></span>
+              <span className={styles.userName}>그룹 만들기</span>
+            </Link>
             <div className={styles.modalResults}>
               {searching && <p className={styles.modalHint}>검색 중...</p>}
               {!searching && userQuery && userResults.length === 0 && (
@@ -137,7 +171,7 @@ export default function ChatListPage() {
 
       <div className={styles.searchWrap}>
         <div className={styles.searchInner}>
-          <span className={styles.searchIcon}><SearchIcon /></span>
+          <span className={styles.searchIcon}><SearchIcon size={17} /></span>
           <input
             type="text"
             className={styles.searchInput}
@@ -146,6 +180,19 @@ export default function ChatListPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
+      </div>
+
+      <div className={styles.views} role="group" aria-label="대화 종류">
+        {[['all', '전체'], ['group', '그룹']].map(([id, label]) => (
+          <button
+            key={id}
+            className={`${styles.viewBtn} ${view === id ? styles.viewBtnActive : ''}`}
+            aria-pressed={view === id}
+            onClick={() => setView(id)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <div className={styles.listWrap}>
@@ -160,41 +207,61 @@ export default function ChatListPage() {
           <p className={styles.errorText}>{error}</p>
         )}
 
-        {!loading && !error && filtered.length === 0 && (
+        {!loading && !error && filtered.length === 0 && view === 'all' && (
           <div className={styles.emptyState}>
             <span className={styles.emptyIcon}><EmptyBubbleIcon /></span>
             <p className={styles.emptyText}>아직 채팅방이 없습니다</p>
           </div>
         )}
 
-        {!loading && !error && filtered.map((room) => {
-          const isOpen = String(room.id) === openRoomId
-          return (
-            <Link
-              key={room.id}
-              to={`/chats/${room.id}`}
-              className={`${styles.chatItem} ${isOpen ? styles.chatItemOpen : ''}`}
-              aria-current={isOpen ? 'page' : undefined}
-            >
-              <div className={styles.profileWrap}>
-                <Avatar name={room.name} src={room.profileImage} size={42} />
-                {room.isOnline && <span className={styles.onlineDot} />}
-              </div>
+        {!loading && !error && view === 'all' && filtered.map((room) => (
+          <RoomLink key={room.id} room={room} isOpen={String(room.id) === openRoomId}>
+            <p className={styles.lastMessage}>{roomPreview(room)}</p>
+          </RoomLink>
+        ))}
 
-              <div className={styles.chatInfo}>
-                <p className={styles.chatName}>{room.name}</p>
-                <p className={styles.lastMessage}>{roomPreview(room)}</p>
-              </div>
+        {!loading && !error && view === 'group' && (
+          <>
+            {pinnedGroups.length > 0 && (
+              <section aria-label="고정한 그룹">
+                <h2 className={styles.sectionTitle}>고정한 그룹</h2>
+                <div className={styles.pinnedRow}>
+                  {pinnedGroups.map((room) => (
+                    <Link key={room.id} to={`/chats/${room.id}`} className={styles.pinnedItem}>
+                      <Avatar name={room.name} src={room.profileImage} size={52} />
+                      <span className={styles.pinnedName}>{room.name}</span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
 
-              <div className={styles.chatMeta}>
-                <span className={styles.timeText}>{room.lastMessageTime}</span>
-                {room.unreadCount > 0 && (
-                  <span className={styles.badge}>{room.unreadCount}</span>
-                )}
-              </div>
-            </Link>
-          )
-        })}
+            <div className={styles.sectionHead}>
+              <h2 className={styles.sectionTitle}>그룹 채팅 <span className={styles.sectionCount}>{filtered.length}</span></h2>
+              <Link to="/groups/new" className={styles.createLink}><PlusIcon size={16} />그룹 만들기</Link>
+            </div>
+
+            {filtered.map((room) => {
+              const isPinned = pinnedIds.includes(room.id)
+              return (
+                <div key={room.id} className={styles.groupRow}>
+                  <RoomLink room={room} isOpen={String(room.id) === openRoomId}>
+                    <p className={styles.memberCount}>멤버 {room.memberCount}명</p>
+                    {room.lastMessage && <p className={styles.lastMessage}>{room.lastMessage}</p>}
+                  </RoomLink>
+                  <button
+                    className={`${styles.pinBtn} ${isPinned ? styles.pinBtnOn : ''}`}
+                    aria-label={`${room.name} 고정${isPinned ? ' 해제' : ''}`}
+                    title={isPinned ? '고정 해제' : '위에 고정'}
+                    onClick={() => togglePin(room.id)}
+                  >
+                    <PinIcon size={18} />
+                  </button>
+                </div>
+              )
+            })}
+          </>
+        )}
       </div>
     </div>
   )
