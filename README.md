@@ -174,13 +174,17 @@ API는 있지만 아직 화면이 없는 기능: 회원 탈퇴, 친구 요청 �
 
 ## Branch Strategy
 
-```
-main          ← 프로덕션
-└── develop   ← 개발 통합
-    └── feature/*  ← 기능 개발
-```
+Git Flow를 따릅니다.
 
-PR은 `feature/*` → `develop`으로만 생성합니다. `main` 직접 병합 금지.
+| 브랜치 | 역할 | 분기 | 병합 |
+|---|---|---|---|
+| `main` | 프로덕션. 출시마다 `v1.1.0` 형식의 태그를 남깁니다. | | |
+| `develop` | 다음 출시를 위한 개발 통합 | | |
+| `feature/*` | 기능 개발 | `develop` | `develop` |
+| `release/*` | 출시 준비 (버전 변경, 마지막 수정) | `develop` | `main`과 `develop` |
+| `hotfix/*` | 프로덕션 긴급 수정 | `main` | `main`과 `develop` |
+
+모든 병합은 PR로 합니다. `feature/*`나 `develop`을 `main`에 직접 병합하지 않고, 병합이 끝난 `feature/*` 브랜치는 삭제합니다.
 
 ## Docs
 
