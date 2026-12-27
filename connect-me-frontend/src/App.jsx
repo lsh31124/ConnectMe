@@ -4,6 +4,7 @@ import RegisterPage from './pages/RegisterPage'
 import ProfilePage from './pages/ProfilePage'
 import FriendListPage from './pages/FriendListPage'
 import ChatRoomPage from './pages/ChatRoomPage'
+import GroupCreatePage from './pages/GroupCreatePage'
 import SettingsPage from './pages/SettingsPage'
 import Workspace, { EmptyPane } from './components/Workspace'
 import PrivateRoute from './components/PrivateRoute'
@@ -19,6 +20,7 @@ export default function App() {
             <Route element={<Workspace />}>
               <Route path="/chats" element={<EmptyPane />} />
               <Route path="/chats/:roomId" element={<ChatRoomPage />} />
+              <Route path="/groups/new" element={<GroupCreatePage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/friends" element={<FriendListPage />} />
               <Route path="/settings" element={<SettingsPage />} />

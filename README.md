@@ -12,6 +12,16 @@ Spring Boot 4.0.5 + React 18 기반 실시간 메신저 웹 애플리케이션
 |---|---|---|
 | <img src="screenshots/app/friends.png" alt="친구 요청 화면" width="420"/> | <img src="screenshots/app/mobile-chats.png" alt="모바일 대화 목록" width="180"/> | <img src="screenshots/app/mobile-chat.png" alt="모바일 채팅방" width="180"/> |
 
+| 그룹 만들기 | 그룹 채팅방 |
+|---|---|
+| <img src="screenshots/app/group-create.png" alt="그룹 만들기 화면" width="420"/> | <img src="screenshots/app/group-chat.png" alt="그룹 채팅방 화면" width="420"/> |
+
+| 미디어·파일 | 모바일 그룹 채팅 목록 |
+|---|---|
+| <img src="screenshots/app/media-files.png" alt="미디어·파일 화면" width="420"/> | <img src="screenshots/app/mobile-groups.png" alt="모바일 그룹 채팅 목록" width="180"/> |
+
+미디어·파일 화면의 사진과 문서는 예시입니다. 파일 업로드 API가 아직 없어 올리기와 공유는 동작하지 않습니다.
+
 넓은 화면에서는 대화 목록과 내용을 나란히, 좁은 화면에서는 하나씩 보여줍니다.
 
 ## Tech Stack
@@ -158,19 +168,23 @@ cd connect-me-frontend && npm test      # 프론트엔드
 | 5 | 알림 (Notification) | ⬜ |
 | 6 | 인프라 | 🚧 MySQL · Docker Compose · CI 완료, Redis 연동 · 배포 자동화 남음 |
 
-API는 있지만 아직 화면이 없는 기능: 회원 탈퇴, 친구 요청 보내기·차단·삭제, 그룹 채팅방 생성·이름 수정·나가기, 멤버 초대·강퇴, 메시지 삭제·고정.
+API는 있지만 아직 화면이 없는 기능: 회원 탈퇴, 친구 요청 보내기·차단·삭제, 그룹 채팅방 이름 수정·나가기, 멤버 초대·강퇴, 메시지 삭제·고정.
 
 세부 항목은 [TODO.md](TODO.md)에 있습니다.
 
 ## Branch Strategy
 
-```
-main          ← 프로덕션
-└── develop   ← 개발 통합
-    └── feature/*  ← 기능 개발
-```
+Git Flow를 따릅니다.
 
-PR은 `feature/*` → `develop`으로만 생성합니다. `main` 직접 병합 금지.
+| 브랜치 | 역할 | 분기 | 병합 |
+|---|---|---|---|
+| `main` | 프로덕션. 출시마다 `v1.1.0` 형식의 태그를 남깁니다. | | |
+| `develop` | 다음 출시를 위한 개발 통합 | | |
+| `feature/*` | 기능 개발 | `develop` | `develop` |
+| `release/*` | 출시 준비 (버전 변경, 마지막 수정) | `develop` | `main`과 `develop` |
+| `hotfix/*` | 프로덕션 긴급 수정 | `main` | `main`과 `develop` |
+
+모든 병합은 PR로 합니다. `feature/*`나 `develop`을 `main`에 직접 병합하지 않고, 병합이 끝난 `feature/*` 브랜치는 삭제합니다.
 
 ## Docs
 

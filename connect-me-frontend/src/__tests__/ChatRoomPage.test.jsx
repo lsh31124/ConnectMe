@@ -190,4 +190,37 @@ describe('ChatRoomPage', () => {
     expect(await screen.findByText('고정된 메시지')).toBeInTheDocument()
     expect(screen.getAllByText('내일 10시 미팅')).toHaveLength(2)
   })
+
+  it('더보기에서 고른 탭으로 미디어·파일을 연다', async () => {
+    render(<MemoryRouter><ChatRoomPage /></MemoryRouter>)
+    await screen.findByText('테스트 채팅방')
+
+    fireEvent.click(screen.getByRole('button', { name: '더보기' }))
+    fireEvent.click(screen.getByRole('button', { name: '링크' }))
+
+    expect(screen.getByRole('tab', { name: '링크' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('이모지를 고르면 입력창에 들어간다', async () => {
+    render(<MemoryRouter><ChatRoomPage /></MemoryRouter>)
+    await screen.findByText('테스트 채팅방')
+
+    const input = screen.getByPlaceholderText('메시지 쓰기')
+    fireEvent.change(input, { target: { value: '좋아요' } })
+    fireEvent.click(screen.getByRole('button', { name: '이모지' }))
+    fireEvent.click(screen.getByRole('button', { name: '👍' }))
+
+    expect(input.value).toBe('좋아요👍')
+  })
+
+  it('이모지를 열면 더보기 메뉴는 닫힌다', async () => {
+    render(<MemoryRouter><ChatRoomPage /></MemoryRouter>)
+    await screen.findByText('테스트 채팅방')
+
+    fireEvent.click(screen.getByRole('button', { name: '더보기' }))
+    fireEvent.click(screen.getByRole('button', { name: '이모지' }))
+
+    expect(screen.queryByRole('button', { name: '링크' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '👍' })).toBeInTheDocument()
+  })
 })
